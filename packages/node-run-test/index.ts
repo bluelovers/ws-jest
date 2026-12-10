@@ -11,5 +11,5 @@ export async function run(rawArgs: readonly string[]): Promise<void>
 	const parsed = parseCliArgs(rawArgs);
 	const mode = await resolveMode(parsed.mode);
 
-	spawnTestRunner(mode, rewriteTestArgs(parsed), parsed.cwd);
+	spawnTestRunner(mode, rewriteTestArgs(parsed), parsed);
 }

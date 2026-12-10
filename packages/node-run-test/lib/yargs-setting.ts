@@ -26,6 +26,12 @@ export function setupToYargs<T>(yargs: Argv<T>)
 			string: true,
 			choices: [EnumRunMode.node, EnumRunMode.tsx],
 		})
+		/**
+		 * 本套件自有行為選項 (Own Behaviour Option)：僅控制是否輸出命令列，不轉發給 runner
+		 */
+		.option('verbose', {
+			boolean: true,
+		})
 		.option('test-update-snapshots', {
 			boolean: true,
 			alias: [

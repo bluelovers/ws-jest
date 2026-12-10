@@ -21,6 +21,7 @@ function applyEnvFile(target: NodeJS.ProcessEnv, source: Record<string, string>)
 /**
  * 解析子行程環境變數 (Child Environment)：以 process.env 為基底，
  * 載入 envFile 或自動搜尋的 .env 後，最後以 envVar 明確覆寫；
+ * 檔案路徑與 .env 搜尋皆以 parsed.cwd 為基底
  * envFile 存在時優先於 findEnv，且檔案缺失直接拋錯
  */
 export async function resolveEnv(parsed: IParsedYargs): Promise<NodeJS.ProcessEnv>
@@ -29,25 +30,28 @@ export async function resolveEnv(parsed: IParsedYargs): Promise<NodeJS.ProcessEn
 
 	if (parsed.envFile)
 	{
+		const envFilePath = path.resolve(parsed.cwd, parsed.envFile);
+
 		/**
 		 * 指定檔案缺失時立即中止，避免設定被靜默忽略
 		 */
-		if (!existsSync(parsed.envFile))
+		if (!existsSync(envFilePath))
 		{
-			throw new Error(`env file not found: ${parsed.envFile}`);
+			throw new Error(`env file not found: ${envFilePath}`);
 		}
 
-		applyEnvFile(env, parse(readFileSync(parsed.envFile)));
+		applyEnvFile(env, parse(readFileSync(envFilePath)));
 	}
 	else if (parsed.findEnv)
 	{
 		/**
 		 * 找不到 .env 屬正常情形，關閉空結果丟錯以取得空清單
 		 */
-		let { value, cwd } = await globSearch([
+		let { value, cwd: searchCwd } = await globSearch([
 			'.env',
 			'.env.local',
 		], {
+			cwd: parsed.cwd,
 			disableThrowWhenEmpty: true,
 		});
 
@@ -58,7 +62,7 @@ export async function resolveEnv(parsed: IParsedYargs): Promise<NodeJS.ProcessEn
 
 		for (const file of value)
 		{
-			const filePath = path.resolve(cwd, file);
+			const filePath = path.resolve(searchCwd, file);
 			applyEnvFile(env, parse(readFileSync(filePath)));
 		}
 	}

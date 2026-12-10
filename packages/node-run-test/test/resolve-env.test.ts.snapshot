@@ -1,0 +1,16 @@
+exports[`resolveEnv > envFile 檔案載入 (Env File) > envFile 與 envVar 合併後的環境快照 1`] = `
+{
+  "CLI_ONLY": "from-cli",
+  "FILE_ONLY": "from-file",
+  "SHARED": "from-cli"
+}
+`;
+
+exports[`resolveEnv > findEnv 自動搜尋 (Env Discovery) > 搜尋結果與 envVar 合併後的環境快照 1`] = `
+{
+  "ADDED": "from-cli",
+  "ONLY_ENV": "from-env",
+  "ONLY_LOCAL": "from-local",
+  "SHARED": "from-cli"
+}
+`;

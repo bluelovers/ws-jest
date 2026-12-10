@@ -1,0 +1,102 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.EnumRunMode = void 0;
+exports.setupToYargs = setupToYargs;
+exports.parseCliArgs = parseCliArgs;
+const tslib_1 = require("tslib");
+const yargs_1 = tslib_1.__importDefault(require("yargs"));
+/** 執行模式 (Execution Mode)：以 node 原生 runner 或 tsx 撈送測試 */
+var EnumRunMode;
+(function (EnumRunMode) {
+    EnumRunMode["node"] = "node";
+    EnumRunMode["tsx"] = "tsx";
+})(EnumRunMode || (exports.EnumRunMode = EnumRunMode = {}));
+function setupToYargs(yargs) {
+    const _return = yargs
+        .option('cwd', {
+        string: true,
+        describe: 'Working directory for running tests',
+    })
+        .option('mode', {
+        string: true,
+        choices: [EnumRunMode.node, EnumRunMode.tsx],
+        describe: 'Execution mode: node or tsx',
+    })
+        /**
+         * 子行程輸出選項 (Spawn Output Option)：交由 spawnSync 處理子行程輸出，不轉發給 runner
+         */
+        .option('encoding', {
+        string: true,
+        describe: 'Encoding for spawned output',
+    })
+        .option('stripAnsi', {
+        boolean: true,
+        describe: 'Strip ANSI escape sequences from spawned output',
+    })
+        /**
+         * 本套件自有行為選項 (Own Behaviour Option)：僅控制是否輸出命令列，不轉發給 runner
+         */
+        .option('verbose', {
+        boolean: true,
+        describe: 'Print the actual command line being executed',
+    })
+        /**
+         * 互動模式選項 (Interactive Option)：未指定 reporter 時觸發清單詢問，
+         * 屬本套件自有行為，不轉發給 runner
+         */
+        .option('interactive', {
+        boolean: true,
+        describe: 'Prompt for a test reporter when --test-reporter is not set',
+    })
+        .option('test-update-snapshots', {
+        boolean: true,
+        alias: [
+            'u',
+            'updateSnapshot',
+        ],
+        describe: 'Update test snapshots',
+    })
+        .option('experimental-test-coverage', {
+        boolean: true,
+        alias: [
+            'coverage',
+        ],
+        describe: 'Output test coverage report',
+    })
+        /**
+         * 可重複轉發選項 (Repeatable Forward Option)：一個 `--test-reporter` 對應一個 reporter，
+         * 值可為 node 內建名稱 (spec/dot/tap/junit/lcov) 或自訂模組路徑，故不設 choices
+         */
+        .option('test-reporter', {
+        string: true,
+        array: true,
+        describe: 'Test reporter; can be specified multiple times',
+    })
+        .option('filePattern', {
+        string: true,
+        array: true,
+        describe: 'Glob pattern for selecting test files; can be specified multiple times',
+    })
+        /**
+         * 虛位選項 (Placeholder Option)：僅使輸入端的 `--test` 被 yargs 剝除，
+         * 轉發序列的 `--test` 開頭由轉發器統一輸出
+         */
+        .option('test', {
+        boolean: true,
+        describe: 'dummy flag for yargs, do not use',
+    });
+    return _return;
+}
+/**
+ * 以 yargs 解析自有選項 (Own Options)；未知 token 與位置參數保留在 `_`，
+ * 供 rewriteTestArgs 組裝轉發序列
+ */
+function parseCliArgs(args) {
+    return setupToYargs((0, yargs_1.default)([...args])
+        .parserConfiguration({
+        'unknown-options-as-args': true,
+    })
+        .help(false)
+        .version(false)).parseSync();
+}
+//# sourceMappingURL=yargs-setting.js.map

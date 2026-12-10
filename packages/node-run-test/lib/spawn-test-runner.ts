@@ -5,7 +5,11 @@ import { EnumRunMode, IParsedYargs } from './yargs-setting';
 
 export interface ISpawnTestRunnerOptions extends IParsedYargs
 {
-
+	/**
+	 * 子行程環境變數 (Child Env)：由 resolveEnv 解析傳入；
+	 * 未提供時 spawn 預設繼承 process.env
+	 */
+	env?: NodeJS.ProcessEnv;
 }
 
 /**
@@ -24,6 +28,7 @@ export function spawnTestRunner(mode: EnumRunMode, args: readonly string[], opti
 		stdio: 'inherit',
 		encoding: options.encoding,
 		stripAnsi: options.stripAnsi,
+		env: options.env,
 	};
 
 	if (verbose)

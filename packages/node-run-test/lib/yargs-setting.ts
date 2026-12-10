@@ -13,12 +13,8 @@ export enum EnumRunMode
 
 type IReturnYargs = ReturnType<typeof setupToYargs>;
 
-type IParsedYargs = IUnpackYargsSyncPartial<IReturnYargs>;
-
-const CLI_REMAP = {
-	['test-update-snapshots']: '--test-update-snapshots',
-	['experimental-test-coverage']: '--experimental-test-coverage',
-} as const satisfies Record<keyof IParsedYargs, string>;
+/** yargs 解析結果 (Parsed Argv)：自有選項、已宣告轉發選項與未知 token `_` */
+export type IParsedYargs = IUnpackYargsSyncPartial<IReturnYargs>;
 
 export function setupToYargs<T>(yargs: Argv<T>)
 {
@@ -57,7 +53,7 @@ export function setupToYargs<T>(yargs: Argv<T>)
 
 /**
  * 以 yargs 解析自有選項 (Own Options)；未知 token 與位置參數保留在 `_`，
- * 供 collectForwardArgs 組裝轉發序列
+ * 供 rewriteTestArgs 組裝轉發序列
  */
 export function parseCliArgs(args: readonly string[]): IParsedYargs
 {
@@ -69,25 +65,4 @@ export function parseCliArgs(args: readonly string[]): IParsedYargs
 			.help(false)
 			.version(false),
 	).parseSync();
-}
-
-/**
- * 組裝轉發用 token 序列：`_` 保留未知 token 的原始相對順序，
- * 已宣告的轉發選項則以 canonical 名稱還原
- */
-export function collectForwardArgs(parsed: IParsedYargs): string[]
-{
-	const forwardArgs: string[] = [];
-
-	for (const [key, value] of Object.entries(CLI_REMAP))
-	{
-		if (parsed[key])
-		{
-			forwardArgs.push(value);
-		}
-	}
-
-	forwardArgs.push(...parsed._.map(String));
-
-	return forwardArgs;
 }

@@ -87,6 +87,9 @@ importers:
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
+      '@types/yargs':
+        specifier: ^17.0.35
+        version: 17.0.35
       '@yarn-tool/require-resolve':
         specifier: ^4.0.9
         version: 4.0.9(ts-toolbelt@9.6.0)
@@ -110,7 +113,7 @@ importers:
         version: 4.0.9(ts-toolbelt@9.6.0)
       '@yarn-tool/table':
         specifier: ^2.0.22
-        version: 2.0.22(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)
+        version: 2.0.22(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)
       array-hyper-unique:
         specifier: ^2.1.8
         version: 2.1.8
@@ -119,7 +122,7 @@ importers:
         version: 0.6.5
       debug-color2:
         specifier: ^1.3.2
-        version: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
+        version: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
       jest-cache-directory:
         specifier: ^1.0.10
         version: link:../../jest-cache-directory
@@ -311,6 +314,28 @@ importers:
         specifier: ^1.0.10
         version: 1.0.10
 
+  packages/node-run-test:
+    dependencies:
+      '@clack/prompts':
+        specifier: ^1.9.0
+        version: 1.9.0
+      '@yarn-tool/types':
+        specifier: ^1.0.28
+        version: 1.0.28
+      ts-type:
+        specifier: ^3.0.24
+        version: 3.0.24(ts-toolbelt@9.6.0)
+      tslib:
+        specifier: '>=2.8.1'
+        version: 2.8.1
+      yargs:
+        specifier: ^18.2.1
+        version: 18.2.1
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+
   packages/node-test-maybe:
     dependencies:
       cross-spawn:
@@ -499,6 +524,14 @@ packages:
 
   '@bluelovers/tsconfig@2.0.3':
     resolution: {integrity: sha512-bbGqvlH3SPDxm8omUjYq1zjhq3hyqPlx8lWeXPzXYzRAT03Wbi0ozzC8KSDUmE5Io9tuD4JSLv1d6Qloy72zMQ==}
+
+  '@clack/core@1.6.0':
+    resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
+    engines: {node: '>= 20.12.0'}
+
+  '@clack/prompts@1.9.0':
+    resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
+    engines: {node: '>= 20.12.0'}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -910,6 +943,9 @@ packages:
   '@types/mkdirp@1.0.2':
     resolution: {integrity: sha512-o0K1tSO0Dx5X6xlU5F1D6625FawhC3dU3iqr25lluNv/+/QIVH8RLNEiVokgIZo+mz+87w/3Mkg/VvQS+J51fQ==}
 
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
+
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
 
@@ -1083,6 +1119,9 @@ packages:
 
   '@yarn-tool/table@2.0.22':
     resolution: {integrity: sha512-74TSzETQxqxMeCDBkdNLoYlBP2ZH4FzvNlbo/5+g+FKsGSdq4fp/sQl1rsDdZPnTp9fhBIEKu/h9mCiJFRHDcA==}
+
+  '@yarn-tool/types@1.0.28':
+    resolution: {integrity: sha512-Bxc/Jcfu9gkZa7PdQUUgbn0XNGk7ZoOzWUIC26BTz8W1y7K88JKXKkBPV7ZMt8eCtJ/Y5aV+ejZqOnd1NIbvrw==}
 
   '@yarn-tool/ws-find-up-paths@1.0.22':
     resolution: {integrity: sha512-zGoEX/kSr7qHAGoNdcaVsaMUiNtHaywZFABkMXLoObu0LxSzE+d/zFlaZ7n5MsaOI90LyX/m1RsX+scAqXD7Lg==}
@@ -1336,6 +1375,10 @@ packages:
   cliui@8.0.1:
     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
     engines: {node: '>=12'}
+
+  cliui@9.0.1:
+    resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
+    engines: {node: '>=20'}
 
   co@4.6.0:
     resolution: {integrity: sha512-QVb0dM5HvG+uaxitm8wONl7jltx8dqhfU33DcqtOZcLSVIKSDDLDi7+0LbAKiyI8hD9u42m2YxXSkMGWThaecQ==}
@@ -1597,6 +1640,15 @@ packages:
   fast-json-stable-stringify@2.1.0:
     resolution: {integrity: sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==}
 
+  fast-string-truncated-width@3.0.3:
+    resolution: {integrity: sha512-0jjjIEL6+0jag3l2XWWizO64/aZVtpiGE3t0Zgqxv0DPuxiMjvB3M24fCyhZUO4KomJQPj3LTSUnDP3GpdwC0g==}
+
+  fast-string-width@3.0.2:
+    resolution: {integrity: sha512-gX8LrtNEI5hq8DVUfRQMbr5lpaS4nMIWV+7XEbXk2b8kiQIizgnlr12B4dA3ZEx3308ze0O4Q1R+cHts8kyUJg==}
+
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
+
   fastq@1.20.1:
     resolution: {integrity: sha512-GGToxJ/w1x32s/D2EKND7kTil4n8OVk/9mycTc4VDza13lOvpUZTGX3mFSCtV9ksdGBVzvsyAVLM6mHFThxXxw==}
 
@@ -1682,6 +1734,10 @@ packages:
   get-current-tsconfig@1.0.12:
     resolution: {integrity: sha512-xxLollmJ+0rPU9m4vFeqJlWhZRk5QJjq8EzT0JpEXLhdUqy109HdbHr2xwD0oHkQuKcwKhynxtoKtwQ5aS0f7Q==}
     hasBin: true
+
+  get-east-asian-width@1.7.0:
+    resolution: {integrity: sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==}
+    engines: {node: '>=18'}
 
   get-intrinsic@1.3.0:
     resolution: {integrity: sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==}
@@ -2646,6 +2702,10 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
+  sisteransi@2.0.1:
+    resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
+    engines: {node: '>=20'}
+
   slash@3.0.0:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
     engines: {node: '>=8'}
@@ -2694,6 +2754,14 @@ packages:
   string-width@5.1.2:
     resolution: {integrity: sha512-HnLOCR3vjcY8beoNLtcjZ5/nxn2afmME6lhrDrebokqMap+XbeW8n9TXpPDOqdGK5qcI3oT0GKTW6wC7EMiVqA==}
     engines: {node: '>=12'}
+
+  string-width@7.2.0:
+    resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
+    engines: {node: '>=18'}
+
+  string-width@8.3.0:
+    resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
+    engines: {node: '>=20'}
 
   strip-ansi@6.0.1:
     resolution: {integrity: sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==}
@@ -2859,6 +2927,11 @@ packages:
     peerDependencies:
       ts-toolbelt: ^9.6.0
 
+  ts-type@3.0.24:
+    resolution: {integrity: sha512-NOlZgJLPCAmdr+/q48KXcGVzHe0Jmpi9dYaE/uHI/cotDZxJWvO24WQXTrSgO4qbuFlrTd/GFfZ6/2jQENxJoQ==}
+    peerDependencies:
+      ts-toolbelt: ^9.6.0
+
   ts-type@3.0.8:
     resolution: {integrity: sha512-DAuveqHehSx5vU/02Qe3cJEwnZvnKKXoHK9bClBg2QXYto9Vaz9HiK3KhGa1UOi1Q/tJuSMUV5TBN8MNDgTLzA==}
     peerDependencies:
@@ -3005,6 +3078,10 @@ packages:
     resolution: {integrity: sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==}
     engines: {node: '>=12'}
 
+  wrap-ansi@9.0.2:
+    resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
+    engines: {node: '>=18'}
+
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
@@ -3051,6 +3128,10 @@ packages:
     resolution: {integrity: sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==}
     engines: {node: '>=12'}
 
+  yargs-parser@22.0.0:
+    resolution: {integrity: sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+
   yargs@16.2.0:
     resolution: {integrity: sha512-D1mvvtDG0L5ft/jGWkLpG1+m0eQxOfaBvTNELraWj22wSVUMWxZUvYgJYcKh6jGGIkJFhH4IZPQhR4TKpc8mBw==}
     engines: {node: '>=10'}
@@ -3058,6 +3139,10 @@ packages:
   yargs@17.7.2:
     resolution: {integrity: sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w==}
     engines: {node: '>=12'}
+
+  yargs@18.2.1:
+    resolution: {integrity: sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
   yocto-queue@0.1.0:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
@@ -3273,6 +3358,19 @@ snapshots:
   '@bluelovers/tsconfig@2.0.3':
     dependencies:
       tslib: 2.8.1
+
+  '@clack/core@1.6.0':
+    dependencies:
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.4
+      sisteransi: 2.0.1
+
+  '@clack/prompts@1.9.0':
+    dependencies:
+      '@clack/core': 1.6.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.4
+      sisteransi: 2.0.1
 
   '@colors/colors@1.5.0':
     optional: true
@@ -3894,6 +3992,10 @@ snapshots:
     dependencies:
       '@types/node': 26.6.6
 
+  '@types/node@26.6.12':
+    dependencies:
+      undici-types: 8.9.0
+
   '@types/node@26.6.6':
     dependencies:
       undici-types: 8.9.0
@@ -4035,24 +4137,28 @@ snapshots:
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@yarn-tool/semver-diff@2.0.21(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)':
+  '@yarn-tool/semver-diff@2.0.21(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)':
     dependencies:
       '@lazy-node/semver-part': 1.0.27
-      debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
+      debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
       ts-type: 3.0.13(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@yarn-tool/table@2.0.22(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)':
+  '@yarn-tool/table@2.0.22(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)':
     dependencies:
       '@ts-type/package-dts': 3.0.9(ts-toolbelt@9.6.0)
-      '@yarn-tool/semver-diff': 2.0.21(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)
+      '@yarn-tool/semver-diff': 2.0.21(debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0))(ts-toolbelt@9.6.0)
       cli-table3: 0.6.5
       tslib: 2.8.1
     transitivePeerDependencies:
       - debug-color2
       - ts-toolbelt
+
+  '@yarn-tool/types@1.0.28':
+    dependencies:
+      tslib: 2.8.1
 
   '@yarn-tool/ws-find-up-paths@1.0.22(ts-toolbelt@9.6.0)':
     dependencies:
@@ -4342,6 +4448,12 @@ snapshots:
       strip-ansi: 6.0.1
       wrap-ansi: 7.0.0
 
+  cliui@9.0.1:
+    dependencies:
+      string-width: 7.2.0
+      strip-ansi: 7.2.0
+      wrap-ansi: 9.0.2
+
   co@4.6.0: {}
 
   collect-v8-coverage@1.0.3: {}
@@ -4375,7 +4487,7 @@ snapshots:
 
   crlf-normalize@1.0.25(ts-toolbelt@9.6.0):
     dependencies:
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.24(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -4408,6 +4520,20 @@ snapshots:
       abab: 2.0.6
       whatwg-mimetype: 2.3.0
       whatwg-url: 8.7.0
+
+  debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/luxon': 3.7.1
+      chalk: 2.4.2
+      debug: 4.4.3(supports-color@8.1.1)
+      env-bool: 2.0.1
+      luxon: 3.7.2
+      ts-type: 2.1.10(@types/bluebird@3.5.42)(@types/node@26.6.12)(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/bluebird'
+      - '@types/node'
+      - ts-toolbelt
 
   debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.6)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0):
     dependencies:
@@ -4592,6 +4718,16 @@ snapshots:
 
   fast-json-stable-stringify@2.1.0: {}
 
+  fast-string-truncated-width@3.0.3: {}
+
+  fast-string-width@3.0.2:
+    dependencies:
+      fast-string-truncated-width: 3.0.3
+
+  fast-wrap-ansi@0.2.4:
+    dependencies:
+      fast-string-width: 3.0.2
+
   fastq@1.20.1:
     dependencies:
       reusify: 1.1.0
@@ -4698,6 +4834,8 @@ snapshots:
       - '@types/node'
       - debug
       - ts-toolbelt
+
+  get-east-asian-width@1.7.0: {}
 
   get-intrinsic@1.3.0:
     dependencies:
@@ -6076,6 +6214,8 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
+  sisteransi@2.0.1: {}
+
   slash@3.0.0: {}
 
   sort-object-keys2@3.0.8:
@@ -6126,6 +6266,17 @@ snapshots:
     dependencies:
       eastasianwidth: 0.2.0
       emoji-regex: 9.2.2
+      strip-ansi: 7.2.0
+
+  string-width@7.2.0:
+    dependencies:
+      emoji-regex: 10.6.0
+      get-east-asian-width: 1.7.0
+      strip-ansi: 7.2.0
+
+  string-width@8.3.0:
+    dependencies:
+      get-east-asian-width: 1.7.0
       strip-ansi: 7.2.0
 
   strip-ansi@6.0.1:
@@ -6256,6 +6407,14 @@ snapshots:
 
   ts-type-predicates@1.0.9: {}
 
+  ts-type@2.1.10(@types/bluebird@3.5.42)(@types/node@26.6.12)(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/bluebird': 3.5.42
+      '@types/node': 26.6.12
+      ts-toolbelt: 9.6.0
+      tslib: 2.8.1
+      typedarray-dts: 1.0.0
+
   ts-type@2.1.10(@types/bluebird@3.5.42)(@types/node@26.6.6)(ts-toolbelt@9.6.0):
     dependencies:
       '@types/bluebird': 3.5.42
@@ -6273,14 +6432,21 @@ snapshots:
 
   ts-type@3.0.19(ts-toolbelt@9.6.0):
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
+      ts-toolbelt: 9.6.0
+      tslib: 2.8.1
+      typedarray-dts: 1.0.0
+
+  ts-type@3.0.24(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/node': 26.6.12
       ts-toolbelt: 9.6.0
       tslib: 2.8.1
       typedarray-dts: 1.0.0
 
   ts-type@3.0.8(ts-toolbelt@9.6.0):
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
       ts-toolbelt: 9.6.0
       tslib: 2.8.1
       typedarray-dts: 1.0.0
@@ -6448,6 +6614,12 @@ snapshots:
       string-width: 5.1.2
       strip-ansi: 7.2.0
 
+  wrap-ansi@9.0.2:
+    dependencies:
+      ansi-styles: 6.2.3
+      string-width: 7.2.0
+      strip-ansi: 7.2.0
+
   wrappy@1.0.2: {}
 
   write-file-atomic@3.0.3:
@@ -6478,6 +6650,8 @@ snapshots:
 
   yargs-parser@21.1.1: {}
 
+  yargs-parser@22.0.0: {}
+
   yargs@16.2.0:
     dependencies:
       cliui: 7.0.4
@@ -6497,5 +6671,14 @@ snapshots:
       string-width: 4.2.3
       y18n: 5.0.8
       yargs-parser: 21.1.1
+
+  yargs@18.2.1:
+    dependencies:
+      cliui: 9.0.1
+      escalade: 3.2.0
+      get-caller-file: 2.0.5
+      string-width: 8.3.0
+      y18n: 5.0.8
+      yargs-parser: 22.0.0
 
   yocto-queue@0.1.0: {}

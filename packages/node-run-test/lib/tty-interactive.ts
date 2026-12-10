@@ -1,0 +1,118 @@
+import process from 'node:process';
+// @ts-ignore
+import * as p from '@clack/prompts';
+
+import { EnumRunMode, IParsedYargs } from './yargs-setting';
+
+/**
+ * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於互動式終端 (TTY) 詢問，
+ * 非互動環境直接採預設值以免阻塞 CI
+ */
+export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
+{
+	/**
+	 * yargs 的 `choices` 已於解析期攔截非法值，
+	 * 此處僅負責區分「未指定」並收窄為 enum 型別
+	 */
+	if (explicitMode === EnumRunMode.node || explicitMode === EnumRunMode.tsx)
+	{
+		return explicitMode;
+	}
+
+	if (!process.stdin.isTTY)
+	{
+		return EnumRunMode.tsx;
+	}
+
+	const selectedMode = await p.select({
+		message: 'Select execution mode',
+		options: [
+			{ label: EnumRunMode.node, value: EnumRunMode.node },
+			{ label: EnumRunMode.tsx, value: EnumRunMode.tsx },
+		],
+	});
+
+	if (p.isCancel(selectedMode))
+	{
+		return EnumRunMode.node;
+	}
+
+	return selectedMode;
+}
+
+/** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱 */
+const REPORTER_SELECT_OPTIONS = [
+	{
+		label: 'none',
+		value: '',
+		hint: 'Keep node default output',
+	},
+	{
+		label: 'spec (default)',
+		value: 'spec',
+		hint: 'Human-readable hierarchical test results',
+	},
+	{
+		label: 'tap',
+		value: 'tap',
+		hint: 'TAP (Test Anything Protocol) output for piping to TAP-aware tools',
+	},
+	{
+		label: 'dot',
+		value: 'dot',
+		hint: 'Compact output: . for pass, X for fail',
+	},
+	{
+		label: 'junit',
+		value: 'junit',
+		hint: 'jUnit XML output, commonly used in CI/CD integration',
+	},
+	{
+		label: 'lcov',
+		value: 'lcov',
+		hint: 'LCOV coverage report when used with the coverage flag',
+	},
+] satisfies { label: string; value: string; hint: string }[];
+
+/**
+ * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，
+ * 互動式終端 (TTY) 且未設定時以清單詢問，非互動環境維持未設定以免阻塞 CI
+ *
+ * @param current - 使用者已設定的 reporter 清單
+ * @returns 最終生效的 reporter 清單；選擇 none 或取消時為空陣列
+ */
+export async function resolveTestReporter(parsed?: IParsedYargs): Promise<string[]>
+{
+	const current = parsed?.['test-reporter'];
+
+	/**
+	 * CLI 已明確指定 reporter 時不再詢問，避免以選單覆蓋使用者設定
+	 */
+	if (current?.length)
+	{
+		return current;
+	}
+
+	/**
+	 * 非互動環境（CI 等）無人可回應選單，維持未設定以免行程阻塞
+	 */
+	if (!process.stdin.isTTY)
+	{
+		return [];
+	}
+
+	const selected = await p.select({
+		message: 'Select test reporter',
+		options: [...REPORTER_SELECT_OPTIONS],
+	});
+
+	/**
+	 * 取消（Ctrl+C）與 none 皆視為不設定，沿用 node 預設輸出
+	 */
+	if (p.isCancel(selected) || !selected)
+	{
+		return [];
+	}
+
+	return [selected];
+}

@@ -46,6 +46,14 @@ export function setupToYargs<T>(yargs: Argv<T>)
 			boolean: true,
 			describe: 'Print the actual command line being executed',
 		})
+		/**
+		 * 互動模式選項 (Interactive Option)：未指定 reporter 時觸發清單詢問，
+		 * 屬本套件自有行為，不轉發給 runner
+		 */
+		.option('interactive', {
+			boolean: true,
+			describe: 'Prompt for a test reporter when --test-reporter is not set',
+		})
 		.option('test-update-snapshots', {
 			boolean: true,
 			alias: [

@@ -40,6 +40,14 @@ export function setupToYargs<T>(yargs: Argv<T>)
 			],
 		})
 		/**
+		 * 可重複轉發選項 (Repeatable Forward Option)：一個 `--test-reporter` 對應一個 reporter，
+		 * 值可為 node 內建名稱 (spec/dot/tap/junit/lcov) 或自訂模組路徑，故不設 choices
+		 */
+		.option('test-reporter', {
+			string: true,
+			array: true,
+		})
+		/**
 		 * 虛位選項 (Placeholder Option)：僅使輸入端的 `--test` 被 yargs 剝除，
 		 * 轉發序列的 `--test` 開頭由轉發器統一輸出
 		 */

@@ -2,20 +2,48 @@ import { IParsedYargs } from './yargs-setting';
 
 /** 已宣告的轉發選項 (Declared Forward Option) → 轉發時輸出的 node 原生參數 */
 const CLI_REMAP = {
-	['test-update-snapshots']: '--test-update-snapshots',
-	['experimental-test-coverage']: '--experimental-test-coverage',
-} as const satisfies Record<keyof IParsedYargs, string>;
+	['test-update-snapshots']: {
+		flag: '--test-update-snapshots',
+		takesValue: false,
+	},
+	['experimental-test-coverage']: {
+		flag: '--experimental-test-coverage',
+		takesValue: false,
+	},
+	['test-reporter']: {
+		flag: '--test-reporter',
+		takesValue: true,
+	},
+} as const satisfies Record<keyof IParsedYargs, { flag: string, takesValue: boolean }>;
 
 /** 依 `CLI_REMAP` 將已宣告的轉發選項還原為 node 原生參數 (Native Flag) */
 export function collectRemappedArgs(parsed: IParsedYargs): string[]
 {
 	const remappedArgs: string[] = [];
 
-	for (const [key, value] of Object.entries(CLI_REMAP))
+	for (const [key, { flag, takesValue }] of Object.entries(CLI_REMAP))
 	{
-		if (parsed[key])
+		const value = parsed[key];
+
+		if (!value)
 		{
-			remappedArgs.push(value);
+			continue;
+		}
+
+		if (takesValue)
+		{
+			/**
+			 * 帶值選項可重複出現（多個 reporter），
+			 * 逐項以 `flag=value` 輸出，避免值以空白分隔時被下游再解析
+			 */
+			for (const item of value as string[])
+			{
+				remappedArgs.push(`${flag}=${item}`);
+			}
+		}
+		else
+		{
+			remappedArgs.push(flag);
 		}
 	}
 

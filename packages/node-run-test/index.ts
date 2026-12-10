@@ -13,7 +13,7 @@ export async function run(rawArgs: readonly string[])
 {
 	const parsed = parseCliArgs(rawArgs);
 
-	parsed.cwd ||= process.cwd();
+	parsed.cwd ??= process.cwd();
 
 	const env = await resolveEnv(parsed);
 	const mode = await resolveMode(parsed.mode);

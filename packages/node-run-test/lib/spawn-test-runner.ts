@@ -21,7 +21,7 @@ export function spawnTestRunner(mode: EnumRunMode, args: readonly string[], opti
 	let { cwd, verbose } = options;
 	const runnerBin = mode === EnumRunMode.tsx ? EnumRunMode.tsx : EnumRunMode.node;
 
-	cwd ||= process.cwd();
+	cwd ??= process.cwd();
 
 	let spawnSyncOptions: SpawnSyncOptions = {
 		cwd,

@@ -26,11 +26,18 @@ function applyEnvFile(target: NodeJS.ProcessEnv, source: Record<string, string>)
  */
 export async function resolveEnv(parsed: IParsedYargs): Promise<NodeJS.ProcessEnv>
 {
-	const env: NodeJS.ProcessEnv = { ...process.env };
+	return resolveEnvCore(parsed, process.env);
+}
+
+export async function resolveEnvCore(parsed: IParsedYargs, env: NodeJS.ProcessEnv): Promise<NodeJS.ProcessEnv>
+{
+	env = { ...env };
+
+	const cwd = parsed.cwd ?? process.cwd();
 
 	if (parsed.envFile)
 	{
-		const envFilePath = path.resolve(parsed.cwd, parsed.envFile);
+		const envFilePath = path.resolve(cwd, parsed.envFile);
 
 		/**
 		 * 指定檔案缺失時立即中止，避免設定被靜默忽略
@@ -51,7 +58,7 @@ export async function resolveEnv(parsed: IParsedYargs): Promise<NodeJS.ProcessEn
 			'.env',
 			'.env.local',
 		], {
-			cwd: parsed.cwd,
+			cwd,
 			disableThrowWhenEmpty: true,
 		});
 

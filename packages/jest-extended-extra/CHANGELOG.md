@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.24](https://github.com/bluelovers/ws-jest/compare/jest-extended-extra@1.0.23...jest-extended-extra@1.0.24) (2026-12-10)
+
+**Note:** Version bump only for package jest-extended-extra
+
+
+
+
+
 ## [1.0.23](https://github.com/bluelovers/ws-jest/compare/jest-extended-extra@1.0.22...jest-extended-extra@1.0.23) (2026-11-14)
 
 

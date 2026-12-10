@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.6](https://github.com/bluelovers/ws-jest/compare/node-test-maybe@1.0.5...node-test-maybe@1.0.6) (2026-12-10)
+
+
+
+### 🛠　Build System
+
+* update build ([93514ca](https://github.com/bluelovers/ws-jest/commit/93514caf353ddae1dfce9fd7f209069222280742))
+
+
+### 🔖　Miscellaneous
+
+* update build ([ef11e2b](https://github.com/bluelovers/ws-jest/commit/ef11e2bd1a07c93249adcf0397ca50555a1d43ae))
+
+
 ## [1.0.5](https://github.com/bluelovers/ws-jest/compare/node-test-maybe@1.0.4...node-test-maybe@1.0.5) (2026-11-16)
 
 

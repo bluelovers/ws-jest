@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.19](https://github.com/bluelovers/ws-jest/compare/jest-install-matcher-extends@1.0.18...jest-install-matcher-extends@1.0.19) (2026-12-10)
+
+**Note:** Version bump only for package jest-install-matcher-extends
+
+
+
+
+
 ## [1.0.18](https://github.com/bluelovers/ws-jest/compare/jest-install-matcher-extends@1.0.17...jest-install-matcher-extends@1.0.18) (2026-11-14)
 
 

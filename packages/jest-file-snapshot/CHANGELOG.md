@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.18](https://github.com/bluelovers/ws-jest/compare/jest-file-snapshot2@0.5.17...jest-file-snapshot2@0.5.18) (2026-12-10)
+
+
+
+### 🛠　Build System
+
+* update build ([93514ca](https://github.com/bluelovers/ws-jest/commit/93514caf353ddae1dfce9fd7f209069222280742))
+
+
 ## [0.5.17](https://github.com/bluelovers/ws-jest/compare/jest-file-snapshot2@0.5.16...jest-file-snapshot2@0.5.17) (2026-11-14)
 
 

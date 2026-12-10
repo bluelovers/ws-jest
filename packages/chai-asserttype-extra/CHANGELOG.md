@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.17](https://github.com/bluelovers/ws-jest/compare/chai-asserttype-extra@2.0.16...chai-asserttype-extra@2.0.17) (2026-12-10)
+
+
+
+### 🛠　Build System
+
+* update build ([93514ca](https://github.com/bluelovers/ws-jest/commit/93514caf353ddae1dfce9fd7f209069222280742))
+
+
 ## [2.0.16](https://github.com/bluelovers/ws-jest/compare/chai-asserttype-extra@2.0.15...chai-asserttype-extra@2.0.16) (2026-11-14)
 
 

@@ -1,0 +1,65 @@
+# Change Log
+
+All notable changes to this project will be documented in this file.
+See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+
+## 1.0.1 (2026-12-10)
+
+
+
+### 🐛　Bug Fixes
+
+* **node-run-test:** 優化非互動模式預設值並重構參數映射邏輯 ([95a03a6](https://github.com/bluelovers/ws-jest/commit/95a03a66d4ba2ee537bc2474423c8f535d5b670d))
+
+
+### ✨　Features
+
+* **node-run-test:** 新增環境變數管理功能 ([612be5c](https://github.com/bluelovers/ws-jest/commit/612be5ce809cd038c24d862650d83d9ef7fb728d))
+* **node-run-test:** 支援執行檔定義並優化函式回傳值 ([7c2678d](https://github.com/bluelovers/ws-jest/commit/7c2678d5b81ea9f6a7bd5d40c1e9a98951bf0864))
+* **node-run-test:** 擴充參數映射機制以支援帶值選項與多重 reporter ([5695035](https://github.com/bluelovers/ws-jest/commit/5695035b6e8395aa8fcbad8c56496729c3d9f5d2))
+* **node-run-test:** 重構參數解析邏輯並引入 Enum 模式管理 ([45c2387](https://github.com/bluelovers/ws-jest/commit/45c238794e858f6f3c21c3b729a6963eeed6f341))
+* **node-run-test:** 新增 node-run-test 工具包 ([4375361](https://github.com/bluelovers/ws-jest/commit/4375361251d95f8efb7dedd00c2d3caecfdc7f0a))
+* **ui:** 實作互動式測試報告器選取功能 ([a8bdec4](https://github.com/bluelovers/ws-jest/commit/a8bdec4d11764651dd01b43bf592a63c5d5cac5e))
+
+
+### 📦　Code Refactoring
+
+* **cli:** 使用 yargs/helpers 優化參數解析 ([938a0e2](https://github.com/bluelovers/ws-jest/commit/938a0e29a36334304e46199ba9b043e54b9a0c7d))
+* **node-run-test:** 將測試檔案參數名稱從 filePattern 改為 file ([8b186e5](https://github.com/bluelovers/ws-jest/commit/8b186e5b50d71905eef87c199930eb2b4119a701))
+* **node-run-test:** 整合 filePattern 選項至參數改寫流程 ([78b1258](https://github.com/bluelovers/ws-jest/commit/78b12588310b1f10d5591f47a0ec5323435598e4))
+* **node-run-test:** 引入 verbose 模式並改用 cross-spawn-extra ([85824d4](https://github.com/bluelovers/ws-jest/commit/85824d41b347a42c367894b3dbd54684b47316a1))
+* **node-run-test:** 重構參數改寫邏輯以分離解析與轉換職責 ([ce22e70](https://github.com/bluelovers/ws-jest/commit/ce22e702204de9744a5c75a7c5fd30a585439964))
+* **node-run-test:** 模組化核心邏輯以提升程式碼可維護性 ([f1f4c5d](https://github.com/bluelovers/ws-jest/commit/f1f4c5dc5d65178aa17835c568e60ca1c1d24529))
+* **tty:** 將測試報告器選擇邏輯從單選改為多選 ([b2239da](https://github.com/bluelovers/ws-jest/commit/b2239da31f4d516e5d50768391298dfdcb551767))
+* **tty:** 修正互動式模式選擇邏輯與型別定義 ([712ab97](https://github.com/bluelovers/ws-jest/commit/712ab97aeca7a4c2f9d9fc1927ef724fcf69fb08))
+* **ui:** 更新互動式報告器選項清單 ([a7d1fe3](https://github.com/bluelovers/ws-jest/commit/a7d1fe36d3c422ce6edc753e160142871764c9d6))
+
+
+### 📚　Documentation
+
+* **node-run-test:** 更新文件說明文件與套件描述 ([c8a0a19](https://github.com/bluelovers/ws-jest/commit/c8a0a19ab35cad1af9817db251ad55f73bbef574))
+* **readme:** 新增關於設計動機與參數排序問題的說明 ([7dca885](https://github.com/bluelovers/ws-jest/commit/7dca885a810077c1dd6d6ba4e3024de74dd5e526))
+
+
+### 🚨　Tests
+
+* **node-run-test:** 更新參數重命名相關的測試案例 ([74b9a27](https://github.com/bluelovers/ws-jest/commit/74b9a27b4dcf499774036cea20b0586c52852fb8))
+* **node-run-test:** 完善 CLI 選項說明與參數轉發單元測試 ([cbfc9d5](https://github.com/bluelovers/ws-jest/commit/cbfc9d5bc5a7705e9220e5c2d5673a2a6ca46b48))
+
+
+### 🛠　Build System
+
+* update build ([93514ca](https://github.com/bluelovers/ws-jest/commit/93514caf353ddae1dfce9fd7f209069222280742))
+* update build ([09c1801](https://github.com/bluelovers/ws-jest/commit/09c1801b0391fce11d28298d86f117ba15dd6a17))
+* update build ([fda43d4](https://github.com/bluelovers/ws-jest/commit/fda43d4d2cfa7f5af5c2f099f52992cd02cf4593))
+
+
+### ♻️　Chores
+
+* **node-run-test:** 更新套件關鍵字以提升搜尋相關性 ([fba4005](https://github.com/bluelovers/ws-jest/commit/fba4005b624ff1cb47fbe86a316730156c5d7f61))
+* **node-run-test:** 優化測試腳本流程與完善 filePattern 單元測試 ([02636e4](https://github.com/bluelovers/ws-jest/commit/02636e4ab74e1f53175c37d711c79430c15d910b))
+
+
+### 🔖　Miscellaneous
+
+* . ([3e45c4e](https://github.com/bluelovers/ws-jest/commit/3e45c4ec8b30fd732dd576f43dea7942a8d08650))

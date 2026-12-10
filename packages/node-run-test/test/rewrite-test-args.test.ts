@@ -44,6 +44,44 @@ describe('rewriteTestArgs', () =>
 		});
 	});
 
+	describe('filePattern 選項 (File Pattern Option)', () =>
+	{
+		test('指定的 glob 移至序列結尾', (t: TestContext) =>
+		{
+			t.assert.deepStrictEqual(
+				_runCli(['--filePattern=**/*.test.ts']),
+				['--test', '**/*.test.ts'],
+			);
+		});
+
+		test('多個 filePattern 依輸入順序移至結尾', (t: TestContext) =>
+		{
+			t.assert.deepStrictEqual(
+				_runCli([
+					'--filePattern=a/**',
+					'--filePattern=b/**',
+				]),
+				['--test', 'a/**', 'b/**'],
+			);
+		});
+
+		test('空白分隔的值亦被 yargs 收取', (t: TestContext) =>
+		{
+			t.assert.deepStrictEqual(
+				_runCli(['--filePattern', 'foo.test.ts']),
+				['--test', 'foo.test.ts'],
+			);
+		});
+
+		test('filePattern 輸出於裸位置 pattern 之前', (t: TestContext) =>
+		{
+			t.assert.deepStrictEqual(
+				_runCli(['--filePattern=declared.test.ts', 'bare.test.ts']),
+				['--test', 'declared.test.ts', 'bare.test.ts'],
+			);
+		});
+	});
+
 	describe('自有選項 (Own Options)', () =>
 	{
 		test('輸入端 --test 被剝除且輸出端固定置於最前', (t: TestContext) =>

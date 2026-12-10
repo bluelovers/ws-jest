@@ -81,7 +81,7 @@ export function setupToYargs<T>(yargs: Argv<T>)
 		 */
 		.option('test', {
 			boolean: true,
-			describe: 'Test flag; stripped from input and emitted by the forwarder',
+			describe: 'dummy flag for yargs, do not use',
 		})
 	;
 

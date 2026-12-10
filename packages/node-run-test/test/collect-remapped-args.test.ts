@@ -56,4 +56,9 @@ describe('collectRemappedArgs', () =>
 			['--test-reporter=spec'],
 		);
 	});
+
+	test('filePattern 不輸出為轉發 flag', (t: TestContext) =>
+	{
+		t.assert.deepStrictEqual(_remap(['--filePattern=**/*.test.ts']), []);
+	});
 });

@@ -79,14 +79,14 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "expect": "^30.5.1"
+    "expect": "^30.5.2"
   },
   "devDependencies": {
-    "@jest/expect-utils": "^30.5.1",
+    "@jest/expect-utils": "^30.5.2",
     "@jest/get-type": "^30.5.0",
-    "dotenv": "^17.4.2",
-    "jest-matcher-utils": "^30.5.1",
-    "jest-mock": "^30.5.1",
+    "dotenv": "^18.0.10",
+    "jest-matcher-utils": "^30.5.2",
+    "jest-mock": "^30.5.2",
     "jest-util": "^30.5.1"
   },
   "publishConfig": {

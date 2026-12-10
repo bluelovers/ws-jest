@@ -27,7 +27,9 @@ preferWorkspacePackages: true
 # onlyBuiltDependencies: []
 # ignoredBuiltDependencies: []
 minimumReleaseAgeExclude:
-  - crlf-normalize@1.0.25
+  - crlf-normalize
 allowBuilds:
   '@parcel/watcher': true
   unrs-resolver: true
+
+minimumReleaseAge: 0

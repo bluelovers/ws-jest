@@ -82,6 +82,6 @@
     "@lazy-assert/jest-util": "^1.0.8",
     "expect-print-close-to": "^1.0.13",
     "jest-install-matcher-extends": "^1.0.18",
-    "num-in-delta": "^1.0.10"
+    "num-in-delta": "^2.0.1"
   }
 }

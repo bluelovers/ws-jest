@@ -33,7 +33,6 @@ function getBaseSnapshotFileName(context) {
   }).replace(/\s/g, '-')}-${context.assertionCalls}`);
 }
 function _hintSnapshotFileName(context, snapshotFileName) {
-  var _snapshotDisplayName2;
   const snapshotDirectory = getBaseSnapshotDirectory(context);
   let rootData;
   let snapshotDisplayName;
@@ -42,7 +41,7 @@ function _hintSnapshotFileName(context, snapshotFileName) {
     snapshotDisplayName = upath2.relative(snapshotDirectory, snapshotFileName);
     safeUpdateSnapshot = true;
   } else {
-    var _snapshotDisplayName, _context$snapshotStat;
+    var _context$snapshotStat;
     rootData = findRoot.findRootLazy({
       cwd: context.testPath
     }, false);
@@ -55,12 +54,12 @@ function _hintSnapshotFileName(context, snapshotFileName) {
         safeUpdateSnapshot = true;
       }
     }
-    if (!((_snapshotDisplayName = snapshotDisplayName) !== null && _snapshotDisplayName !== void 0 && _snapshotDisplayName.length) && (_context$snapshotStat = context.snapshotState) !== null && _context$snapshotStat !== void 0 && (_context$snapshotStat = _context$snapshotStat._rootDir) !== null && _context$snapshotStat !== void 0 && _context$snapshotStat.length && pathInDir.pathInsideDirectory(snapshotFileName, context.snapshotState._rootDir)) {
+    if (!(snapshotDisplayName !== null && snapshotDisplayName !== void 0 && snapshotDisplayName.length) && (_context$snapshotStat = context.snapshotState) !== null && _context$snapshotStat !== void 0 && (_context$snapshotStat = _context$snapshotStat._rootDir) !== null && _context$snapshotStat !== void 0 && _context$snapshotStat.length && pathInDir.pathInsideDirectory(snapshotFileName, context.snapshotState._rootDir)) {
       snapshotDisplayName = upath2.relative(context.snapshotState._rootDir, snapshotFileName);
       safeUpdateSnapshot = true;
     }
   }
-  if (!((_snapshotDisplayName2 = snapshotDisplayName) !== null && _snapshotDisplayName2 !== void 0 && _snapshotDisplayName2.length)) {
+  if (!(snapshotDisplayName !== null && snapshotDisplayName !== void 0 && snapshotDisplayName.length)) {
     let rootData2 = findRoot.findRootLazy({
       cwd: upath2.dirname(snapshotFileName)
     }, false);

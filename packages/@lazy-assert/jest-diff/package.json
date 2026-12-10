@@ -84,7 +84,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "crlf-normalize": "^1.0.25",
+    "crlf-normalize": "^1.0.26",
     "jest-matcher-utils": ">=29"
   },
   "publishConfig": {

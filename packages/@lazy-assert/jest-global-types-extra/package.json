@@ -87,12 +87,12 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "ts-type": "^3.0.13"
+    "ts-type": "^3.0.24"
   },
   "devDependencies": {
     "@jest/types": "^30.5.1",
-    "expect": "^30.5.1",
-    "jest-snapshot": "^30.5.1"
+    "expect": "^30.5.2",
+    "jest-snapshot": "^30.5.2"
   },
   "publishConfig": {
     "access": "public"

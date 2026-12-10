@@ -33,25 +33,24 @@ function getBaseSnapshotFileName(t) {
 }
 
 function _hintSnapshotFileName(t, e) {
-  var a;
-  const s = getBaseSnapshotDirectory(t);
-  let r, l, f;
-  var p, u;
-  if (h(e, s) ? (l = o(s, e), f = !0) : (r = m({
+  const a = getBaseSnapshotDirectory(t);
+  let s, r, l;
+  var f;
+  if (h(e, a) ? (r = o(a, e), l = !0) : (s = m({
     cwd: t.testPath
-  }, !1), r && (h(e, r.pkg) ? (l = o(r.pkg, e), f = !0) : h(e, r.root) && (l = o(r.root, e), 
-  f = !0)), null !== (p = l) && void 0 !== p && p.length || null === (u = t.snapshotState) || void 0 === u || null === (u = u._rootDir) || void 0 === u || !u.length || !h(e, t.snapshotState._rootDir) || (l = o(t.snapshotState._rootDir, e), 
-  f = !0)), null === (a = l) || void 0 === a || !a.length) {
+  }, !1), s && (h(e, s.pkg) ? (r = o(s.pkg, e), l = !0) : h(e, s.root) && (r = o(s.root, e), 
+  l = !0)), null != r && r.length || null === (f = t.snapshotState) || void 0 === f || null === (f = f._rootDir) || void 0 === f || !f.length || !h(e, t.snapshotState._rootDir) || (r = o(t.snapshotState._rootDir, e), 
+  l = !0)), null == r || !r.length) {
     let t = m({
       cwd: n(e)
     }, !1);
-    l = null != t && t.pkg ? o(i(t.pkg, ".."), e) : e;
+    r = null != t && t.pkg ? o(i(t.pkg, ".."), e) : e;
   }
-  return f = f && e.includes("/__file_snapshots__/"), {
+  return l = l && e.includes("/__file_snapshots__/"), {
     snapshotFileName: e,
-    snapshotDisplayName: l,
-    rootData: r,
-    safeUpdateSnapshot: f
+    snapshotDisplayName: r,
+    rootData: s,
+    safeUpdateSnapshot: l
   };
 }
 

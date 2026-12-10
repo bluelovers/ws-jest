@@ -23,30 +23,29 @@ function getBaseSnapshotFileName(t) {
 }
 
 function _hintSnapshotFileName(t, a) {
-  var n;
-  const o = getBaseSnapshotDirectory(t);
-  let r, l, p;
-  var u, h;
-  if (s.pathInsideDirectory(a, o) ? (l = e.relative(o, a), p = !0) : (r = i.findRootLazy({
+  const n = getBaseSnapshotDirectory(t);
+  let o, r, l;
+  var p;
+  if (s.pathInsideDirectory(a, n) ? (r = e.relative(n, a), l = !0) : (o = i.findRootLazy({
     cwd: t.testPath
-  }, !1), r && (s.pathInsideDirectory(a, r.pkg) ? (l = e.relative(r.pkg, a), p = !0) : s.pathInsideDirectory(a, r.root) && (l = e.relative(r.root, a), 
-  p = !0)), null !== (u = l) && void 0 !== u && u.length || null === (h = t.snapshotState) || void 0 === h || null === (h = h._rootDir) || void 0 === h || !h.length || !s.pathInsideDirectory(a, t.snapshotState._rootDir) || (l = e.relative(t.snapshotState._rootDir, a), 
-  p = !0)), null === (n = l) || void 0 === n || !n.length) {
+  }, !1), o && (s.pathInsideDirectory(a, o.pkg) ? (r = e.relative(o.pkg, a), l = !0) : s.pathInsideDirectory(a, o.root) && (r = e.relative(o.root, a), 
+  l = !0)), null != r && r.length || null === (p = t.snapshotState) || void 0 === p || null === (p = p._rootDir) || void 0 === p || !p.length || !s.pathInsideDirectory(a, t.snapshotState._rootDir) || (r = e.relative(t.snapshotState._rootDir, a), 
+  l = !0)), null == r || !r.length) {
     let t = i.findRootLazy({
       cwd: e.dirname(a)
     }, !1);
-    l = null != t && t.pkg ? e.relative(e.resolve(t.pkg, ".."), a) : a;
+    r = null != t && t.pkg ? e.relative(e.resolve(t.pkg, ".."), a) : a;
   }
-  return p = p && a.includes("/__file_snapshots__/"), {
+  return l = l && a.includes("/__file_snapshots__/"), {
     snapshotFileName: a,
-    snapshotDisplayName: l,
-    rootData: r,
-    safeUpdateSnapshot: p
+    snapshotDisplayName: r,
+    rootData: o,
+    safeUpdateSnapshot: l
   };
 }
 
 function toMatchFile(a, s, i = {}) {
-  const {isNot: l, snapshotState: u} = this, h = "toMatchFile", f = e.normalize(null != s ? s : getBaseSnapshotFileName(this)), {snapshotDisplayName: d, safeUpdateSnapshot: c} = _hintSnapshotFileName(this, f);
+  const {isNot: l, snapshotState: u} = this, h = "toMatchFile", f = e.normalize(null != s ? s : getBaseSnapshotFileName(this)), {snapshotDisplayName: c, safeUpdateSnapshot: d} = _hintSnapshotFileName(this, f);
   i = {
     diff: Object.assign({}, p, i.diff)
   };
@@ -54,21 +53,21 @@ function toMatchFile(a, s, i = {}) {
   if (u._updateSnapshot === o.EnumUpdateSnapshot.none && !t.pathExistsSync(f)) return u.unmatched++, 
   {
     pass: l,
-    message: () => `New output file ${n.EXPECTED_COLOR(d)} was ${n.RECEIVED_COLOR("not written")}.\n\nThe update flag must be explicitly passed to write a new snapshot.\n\nThis is likely because this test is run in a ${n.EXPECTED_COLOR("continuous integration (CI) environment")} in which snapshots are not written by default.\n\n`,
+    message: () => `New output file ${n.EXPECTED_COLOR(c)} was ${n.RECEIVED_COLOR("not written")}.\n\nThe update flag must be explicitly passed to write a new snapshot.\n\nThis is likely because this test is run in a ${n.EXPECTED_COLOR("continuous integration (CI) environment")} in which snapshots are not written by default.\n\n`,
     actual: a,
     name: h
   };
-  let S, _ = l, message = () => n.matcherHint(h, void 0, d, m);
+  let S, _ = l, message = () => n.matcherHint(h, void 0, c, m);
   if (t.pathExistsSync(f)) if (S = t.readFileSync(f, Buffer.isBuffer(a) ? null : "utf8"), 
   function isEqual(t, e) {
     return Buffer.isBuffer(t) ? t.equals(e) : t === e;
-  }(a, S) !== l) _ = !l; else if (l) u.unmatched++; else if (c && u._updateSnapshot === o.EnumUpdateSnapshot.all) _ = !l, 
+  }(a, S) !== l) _ = !l; else if (l) u.unmatched++; else if (d && u._updateSnapshot === o.EnumUpdateSnapshot.all) _ = !l, 
   t.outputFileSync(f, a), u.updated++; else {
     u.unmatched++;
     const t = _diffHint(S, a, i.diff);
-    message = () => n.matcherHint(h, void 0, d, m) + t;
-  } else !c || l || u._updateSnapshot !== o.EnumUpdateSnapshot.new && u._updateSnapshot !== o.EnumUpdateSnapshot.all ? (u.unmatched++, 
-  message = () => `The output file ${n.EXPECTED_COLOR(d)} ${n.RECEIVED_COLOR("doesn't exist")}.`) : (_ = !l, 
+    message = () => n.matcherHint(h, void 0, c, m) + t;
+  } else !d || l || u._updateSnapshot !== o.EnumUpdateSnapshot.new && u._updateSnapshot !== o.EnumUpdateSnapshot.all ? (u.unmatched++, 
+  message = () => `The output file ${n.EXPECTED_COLOR(c)} ${n.RECEIVED_COLOR("doesn't exist")}.`) : (_ = !l, 
   t.outputFileSync(f, a), u.added++);
   return {
     pass: _,

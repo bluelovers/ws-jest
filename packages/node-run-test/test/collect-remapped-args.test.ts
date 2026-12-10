@@ -57,8 +57,8 @@ describe('collectRemappedArgs', () =>
 		);
 	});
 
-	test('filePattern 不輸出為轉發 flag', (t: TestContext) =>
+	test('file 不輸出為轉發 flag', (t: TestContext) =>
 	{
-		t.assert.deepStrictEqual(_remap(['--filePattern=**/*.test.ts']), []);
+		t.assert.deepStrictEqual(_remap(['--file=**/*.test.ts']), []);
 	});
 });

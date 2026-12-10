@@ -2,6 +2,25 @@
 
 Forward test file patterns and flags to the Node.js test runner (`node --test`) or `tsx --test`.
 
+## Why it exists
+
+Node's native test runner requires a specific argument order — options must come before the test file patterns — yet its documentation never mentions this. Meanwhile, `package.json` scripts can only append new arguments at the end of an existing command:
+
+```json
+"test:node": "node --run test:node:bin -- **/*.node-spec.ts **/*.node-test.ts **/*.spec.ts **/*.test.ts",
+"test:node:bin": "tsx --test --test-update-snapshots --"
+```
+
+Arguments added at invocation time therefore land after the file patterns (behind `--`), an order the runner does not accept, and the test run fails.
+
+`node-run-test` accepts arguments in any order, then rewrites them into the order Node accepts — options first, file patterns last — which makes appending extra arguments to such commands possible:
+
+```bash
+# patterns and options may appear in any order;
+# they are rewritten to options-before-patterns before spawning the runner
+ynpx node-run-test "**/*.test.ts" --coverage
+```
+
 ## Installation
 
 ```bash

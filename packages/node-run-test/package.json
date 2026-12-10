@@ -62,6 +62,8 @@
     "preversion": "echo preversion && pnpm run test",
     "version": "node --run prepublishOnly:lerna",
     "prepublishOnly:lerna": "echo prepublishOnly:lerna",
+    "bin:self": "node ./bin/node-run-test.js",
+    "bin:self:ts": "tsx ./bin/node-run-test.ts",
     "sort-package-json": "yarn-tool sort",
     "tsc:default": "tsc -p tsconfig.json",
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
@@ -70,6 +72,8 @@
     "@clack/prompts": "^1.9.0",
     "@yarn-tool/types": "^1.0.28",
     "cross-spawn-extra": "^3.0.3",
+    "fast-glob": "^3.3.3",
+    "jsonc-handler": "^1.0.4",
     "node-test-maybe": "^1.0.5",
     "ts-type": "^3.0.24",
     "tslib": ">=2.8.1",

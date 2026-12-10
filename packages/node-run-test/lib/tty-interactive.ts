@@ -19,25 +19,23 @@ export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
 		return explicitMode;
 	}
 
-	if (!process.stdin.isTTY)
+	if (process.stdin.isTTY)
 	{
-		return EnumRunMode.tsx;
+		const selectedMode = await p.select({
+			message: 'Select execution mode',
+			options: [
+				{ label: EnumRunMode.node, value: EnumRunMode.node },
+				{ label: EnumRunMode.tsx, value: EnumRunMode.tsx },
+			],
+		});
+
+		if (!p.isCancel(selectedMode) && selectedMode)
+		{
+			return selectedMode;
+		}
 	}
 
-	const selectedMode = await p.select({
-		message: 'Select execution mode',
-		options: [
-			{ label: EnumRunMode.node, value: EnumRunMode.node },
-			{ label: EnumRunMode.tsx, value: EnumRunMode.tsx },
-		],
-	});
-
-	if (p.isCancel(selectedMode))
-	{
-		return EnumRunMode.node;
-	}
-
-	return selectedMode;
+	return EnumRunMode.node;
 }
 
 /** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱與自訂 reporter 模組 */
@@ -77,7 +75,7 @@ const REPORTER_SELECT_OPTIONS = [
 		value: 'node-test-maybe/reporter.js',
 		hint: 'Maybe-aware reporter; requires node-test-maybe to be installed',
 	},
-] satisfies { label: string; value: string; hint: string }[];
+] satisfies p.Option<string>[];
 
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，

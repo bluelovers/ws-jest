@@ -70,6 +70,11 @@ export function setupToYargs<T>(yargs: Argv<T>)
 			array: true,
 			describe: 'Test reporter; can be specified multiple times',
 		})
+		.option('filePattern', {
+			string: true,
+			array: true,
+			describe: 'Glob pattern for selecting test files; can be specified multiple times',
+		})
 		/**
 		 * 虛位選項 (Placeholder Option)：僅使輸入端的 `--test` 被 yargs 剝除，
 		 * 轉發序列的 `--test` 開頭由轉發器統一輸出

@@ -65,7 +65,7 @@ export function rewriteTestArgs(parsed: IParsedYargs): string[]
 	const firstOptionIndex = unknownArgs.findIndex(token => token.startsWith('-'));
 	const splitIndex = firstOptionIndex === -1 ? unknownArgs.length : firstOptionIndex;
 	const patterns = [
-		...(parsed.filePattern ?? []),
+		...(parsed.file ?? []),
 		...unknownArgs.slice(0, splitIndex),
 	];
 	const forwardArgs = unknownArgs.slice(splitIndex);

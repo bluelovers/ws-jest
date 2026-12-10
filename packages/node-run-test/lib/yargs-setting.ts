@@ -78,7 +78,7 @@ export function setupToYargs<T>(yargs: Argv<T>)
 			array: true,
 			describe: 'Test reporter; can be specified multiple times',
 		})
-		.option('filePattern', {
+		.option('file', {
 			string: true,
 			array: true,
 			describe: 'Glob pattern for selecting test files; can be specified multiple times',

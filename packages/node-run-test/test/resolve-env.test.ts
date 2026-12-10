@@ -49,8 +49,13 @@ describe('resolveEnv', () =>
 		{
 			const env = await resolveEnv(parseCliArgs(['--env-file', __ENV_FILE]));
 
-			t.assert.strictEqual(env['FILE_ONLY'], 'from-file');
-			t.assert.strictEqual(env['SHARED'], 'from-file');
+			t.assert.deepStrictEqual(_pick(env, [
+				'FILE_ONLY',
+				'SHARED',
+			]), {
+				FILE_ONLY: 'from-file',
+				SHARED: 'from-file',
+			});
 		});
 
 		test('指定檔案缺失時拋出錯誤', async (t: TestContext) =>
@@ -92,8 +97,13 @@ describe('resolveEnv', () =>
 				'--env-var', 'SHARED=from-cli',
 			]));
 
-			t.assert.strictEqual(env['SHARED'], 'from-cli');
-			t.assert.strictEqual(env['FILE_ONLY'], 'from-file');
+			t.assert.deepStrictEqual(_pick(env, [
+				'FILE_ONLY',
+				'SHARED',
+			]), {
+				FILE_ONLY: 'from-file',
+				SHARED: 'from-cli',
+			});
 		});
 
 		test('envFile 與 envVar 合併後的環境快照', async (t: TestContext) =>
@@ -134,9 +144,15 @@ describe('resolveEnv', () =>
 		{
 			const env = await resolveEnv(parseCliArgs(['--find-env']));
 
-			t.assert.strictEqual(env['ONLY_ENV'], 'from-env');
-			t.assert.strictEqual(env['ONLY_LOCAL'], 'from-local');
-			t.assert.strictEqual(env['SHARED'], 'from-local');
+			t.assert.deepStrictEqual(_pick(env, [
+				'ONLY_ENV',
+				'ONLY_LOCAL',
+				'SHARED',
+			]), {
+				ONLY_ENV: 'from-env',
+				ONLY_LOCAL: 'from-local',
+				SHARED: 'from-local',
+			});
 		});
 
 		test('搜尋結果與 envVar 合併後的環境快照', async (t: TestContext) =>
@@ -165,8 +181,13 @@ describe('resolveEnv', () =>
 			{
 				const env = await resolveEnv(parseCliArgs(['--find-env']));
 
-				t.assert.strictEqual(env[SENTINEL_KEY], 'from-process');
-				t.assert.strictEqual(env['ONLY_ENV'], undefined);
+				t.assert.deepStrictEqual(_pick(env, [
+					SENTINEL_KEY,
+					'ONLY_ENV',
+				]), {
+					[SENTINEL_KEY]: 'from-process',
+					ONLY_ENV: undefined,
+				});
 			}
 			finally
 			{

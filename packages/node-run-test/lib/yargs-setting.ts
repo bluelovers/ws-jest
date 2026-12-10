@@ -21,16 +21,30 @@ export function setupToYargs<T>(yargs: Argv<T>)
 	const _return = yargs
 		.option('cwd', {
 			string: true,
+			describe: 'Working directory for running tests',
 		})
 		.option('mode', {
 			string: true,
 			choices: [EnumRunMode.node, EnumRunMode.tsx],
+			describe: 'Execution mode: node or tsx',
+		})
+		/**
+		 * 子行程輸出選項 (Spawn Output Option)：交由 spawnSync 處理子行程輸出，不轉發給 runner
+		 */
+		.option('encoding', {
+			string: true,
+			describe: 'Encoding for spawned output',
+		})
+		.option('stripAnsi', {
+			boolean: true,
+			describe: 'Strip ANSI escape sequences from spawned output',
 		})
 		/**
 		 * 本套件自有行為選項 (Own Behaviour Option)：僅控制是否輸出命令列，不轉發給 runner
 		 */
 		.option('verbose', {
 			boolean: true,
+			describe: 'Print the actual command line being executed',
 		})
 		.option('test-update-snapshots', {
 			boolean: true,
@@ -38,12 +52,14 @@ export function setupToYargs<T>(yargs: Argv<T>)
 				'u',
 				'updateSnapshot',
 			],
+			describe: 'Update test snapshots',
 		})
 		.option('experimental-test-coverage', {
 			boolean: true,
 			alias: [
 				'coverage',
 			],
+			describe: 'Output test coverage report',
 		})
 		/**
 		 * 可重複轉發選項 (Repeatable Forward Option)：一個 `--test-reporter` 對應一個 reporter，
@@ -52,6 +68,7 @@ export function setupToYargs<T>(yargs: Argv<T>)
 		.option('test-reporter', {
 			string: true,
 			array: true,
+			describe: 'Test reporter; can be specified multiple times',
 		})
 		/**
 		 * 虛位選項 (Placeholder Option)：僅使輸入端的 `--test` 被 yargs 剝除，
@@ -59,6 +76,7 @@ export function setupToYargs<T>(yargs: Argv<T>)
 		 */
 		.option('test', {
 			boolean: true,
+			describe: 'Test flag; stripped from input and emitted by the forwarder',
 		})
 	;
 

@@ -1,13 +1,11 @@
-import { sync as spawnSync } from 'cross-spawn-extra';
+import { sync as spawnSync, type SpawnSyncOptions } from 'cross-spawn-extra';
 import process from 'node:process';
 
-import { EnumRunMode } from './yargs-setting';
+import { EnumRunMode, IParsedYargs } from './yargs-setting';
 
-export interface ISpawnTestRunnerOptions
+export interface ISpawnTestRunnerOptions extends IParsedYargs
 {
-	cwd?: string;
-	/** 記錄模式 (Verbose Mode)：撈送前輸出可複製執行的命令列 `$ <bin> <args>` */
-	verbose?: boolean;
+
 }
 
 /**
@@ -21,16 +19,20 @@ export function spawnTestRunner(mode: EnumRunMode, args: readonly string[], opti
 
 	cwd ||= process.cwd();
 
+	let spawnSyncOptions: SpawnSyncOptions = {
+		cwd,
+		stdio: 'inherit',
+		encoding: options.encoding,
+		stripAnsi: options.stripAnsi,
+	};
+
 	if (verbose)
 	{
 		cwd?.length && console.log('cwd:', cwd);
 		console.log(`$ ${runnerBin} ${args.join(' ')}`);
 	}
 
-	const result = spawnSync(runnerBin, args, {
-		stdio: 'inherit',
-		cwd,
-	});
+	const result = spawnSync(runnerBin, args, spawnSyncOptions);
 
 	process.exitCode = result.status ?? 1;
 }

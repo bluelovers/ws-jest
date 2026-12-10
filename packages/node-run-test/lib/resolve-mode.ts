@@ -1,5 +1,5 @@
 import process from 'node:process';
-
+// @ts-ignore
 import * as p from '@clack/prompts';
 
 import { EnumRunMode } from './yargs-setting';

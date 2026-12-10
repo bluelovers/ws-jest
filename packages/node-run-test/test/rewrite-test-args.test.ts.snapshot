@@ -1,0 +1,20 @@
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > pattern 與未知選項混用的轉發序列 1`] = `
+[
+  "--test",
+  "--test-reporter=spec",
+  "--require",
+  "x",
+  "foo.test.ts"
+]
+`;
+
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > 完整參數組合的轉發序列 1`] = `
+[
+  "--test",
+  "--test-update-snapshots",
+  "--experimental-test-coverage",
+  "--test-reporter=spec",
+  "--test-reporter=dot",
+  "foo.test.ts"
+]
+`;

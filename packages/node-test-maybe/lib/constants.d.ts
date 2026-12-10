@@ -1,3 +1,8 @@
+import { ITSTypeAndStringLiteral } from "ts-type";
+export declare const enum EnumMaybe {
+    MAYBE = "maybe",
+    FIXME = "fixme"
+}
 /**
  * Tag used to mark a test as a "maybe" test.
  *
@@ -6,7 +11,7 @@
  * Both display variants (`maybe` and `fixme`) share this tag: the `fixme`
  * variant only changes the human-visible display, never the semantics.
  */
-export declare const MAYBE_TAG: "maybe";
+export declare const MAYBE_TAG: ITSTypeAndStringLiteral<EnumMaybe.MAYBE>;
 /**
  * Human-readable prefix appended to the test name.
  *
@@ -30,7 +35,7 @@ export declare const FIXME_PREFIX: "[fixme] ";
  *
  * Execution is identical for both; only the display differs.
  */
-export type IMaybeDisplay = 'maybe' | 'fixme';
+export type IMaybeDisplay = ITSTypeAndStringLiteral<EnumMaybe>;
 /**
  * Resolve the human-visible prefix for a display variant.
  *

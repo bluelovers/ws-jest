@@ -108,7 +108,7 @@ export function maybe(name, options, fn) {
  */
 export function fixme(name, options, fn) {
     const args = normalizeMaybeArgs(name, options, fn);
-    return maybe(args.name, { ...args.options, display: 'fixme' }, args.fn);
+    return maybe(args.name, { ...args.options, display: "fixme" /* EnumMaybe.FIXME */ }, args.fn);
 }
 export { maybe as testMaybe, fixme as testFixme };
 export const test = _nodeTest;

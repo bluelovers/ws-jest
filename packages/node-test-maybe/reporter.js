@@ -102,7 +102,7 @@ export function isMaybeEvent(event) {
  * semantics; only the label differs.
  */
 function maybeMarker(display) {
-    return display === 'fixme' ? '◌ FIXME' : '◌ MAYBE';
+    return display === "fixme" /* EnumMaybe.FIXME */ ? '◌ FIXME' : '◌ MAYBE';
 }
 function displayName(name) {
     const n = name !== null && name !== void 0 ? name : '<anonymous>';

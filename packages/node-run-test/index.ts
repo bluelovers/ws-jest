@@ -8,7 +8,7 @@ export { rewriteTestArgs };
 /**
  * 轉發執行入口：解析參數 → 決定執行模式 → 互動模式選取報告器 → 組裝轉發參數 → 撈送 runner
  */
-export async function run(rawArgs: readonly string[]): Promise<void>
+export async function run(rawArgs: readonly string[])
 {
 	const parsed = parseCliArgs(rawArgs);
 	const mode = await resolveMode(parsed.mode);
@@ -22,5 +22,5 @@ export async function run(rawArgs: readonly string[]): Promise<void>
 		parsed['test-reporter'] = await resolveTestReporter(parsed);
 	}
 
-	spawnTestRunner(mode, rewriteTestArgs(parsed), parsed);
+	return spawnTestRunner(mode, rewriteTestArgs(parsed), parsed);
 }

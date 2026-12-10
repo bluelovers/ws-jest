@@ -27,6 +27,9 @@
   "sideEffects": false,
   "type": "commonjs",
   "main": "index.js",
+  "bin": {
+    "node-run-test": "./bin/node-run-test.js"
+  },
   "scripts": {
     "coverage": "pnpm run test --coverage",
     "pretest": "node --run test:tsc:all",

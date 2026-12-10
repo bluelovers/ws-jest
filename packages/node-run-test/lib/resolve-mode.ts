@@ -6,7 +6,7 @@ import { EnumRunMode } from './yargs-setting';
 
 /**
  * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於互動式終端 (TTY) 詢問，
- * 非互動環境直接採 node 以免阻塞 CI
+ * 非互動環境直接採預設值以免阻塞 CI
  */
 export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
 {
@@ -21,7 +21,7 @@ export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
 
 	if (!process.stdin.isTTY)
 	{
-		return EnumRunMode.node;
+		return EnumRunMode.tsx;
 	}
 
 	const selectedMode = await p.select({

@@ -2,7 +2,7 @@
 import { Argv } from 'yargs';
 import yargs from 'yargs';
 
-import { IYargsSync } from '@yarn-tool/types';
+import { IUnpackYargsSync, IUnpackYargsSyncPartial, IYargsSync } from '@yarn-tool/types';
 
 /** 執行模式 (Execution Mode)：以 node 原生 runner 或 tsx 撈送測試 */
 export enum EnumRunMode
@@ -11,14 +11,14 @@ export enum EnumRunMode
 	tsx = 'tsx',
 }
 
-/** 轉發選項的 canonical 鍵名 (Canonical Option Key)：alias 一律正規化回此名稱 */
-const OPTION_TEST_UPDATE_SNAPSHOTS = 'test-update-snapshots';
+type IReturnYargs = ReturnType<typeof setupToYargs>;
 
-/** 相容選項鍵名 (Compat Option Key)：由 yargs 解析後還原為 node 原生測試參數 */
-const OPTION_COVERAGE = 'coverage';
+type IParsedYargs = IUnpackYargsSyncPartial<IReturnYargs>;
 
-/** `coverage` 對應的 node 原生測試參數 (Native Test Flag) */
-const NODE_TEST_COVERAGE_FLAG = '--experimental-test-coverage';
+const CLI_REMAP = {
+	['test-update-snapshots']: '--test-update-snapshots',
+	['experimental-test-coverage']: '--experimental-test-coverage',
+} as const satisfies Record<keyof IParsedYargs, string>;
 
 export function setupToYargs<T>(yargs: Argv<T>)
 {
@@ -30,15 +30,18 @@ export function setupToYargs<T>(yargs: Argv<T>)
 			string: true,
 			choices: [EnumRunMode.node, EnumRunMode.tsx],
 		})
-		.option(OPTION_TEST_UPDATE_SNAPSHOTS, {
+		.option('test-update-snapshots', {
 			boolean: true,
 			alias: [
 				'u',
 				'updateSnapshot',
 			],
 		})
-		.option(OPTION_COVERAGE, {
+		.option('experimental-test-coverage', {
 			boolean: true,
+			alias: [
+				'coverage',
+			],
 		})
 		/**
 		 * 虛位選項 (Placeholder Option)：僅使輸入端的 `--test` 被 yargs 剝除，
@@ -56,7 +59,7 @@ export function setupToYargs<T>(yargs: Argv<T>)
  * 以 yargs 解析自有選項 (Own Options)；未知 token 與位置參數保留在 `_`，
  * 供 collectForwardArgs 組裝轉發序列
  */
-export function parseCliArgs(args: readonly string[])
+export function parseCliArgs(args: readonly string[]): IParsedYargs
 {
 	return setupToYargs(
 		yargs([...args])
@@ -72,17 +75,16 @@ export function parseCliArgs(args: readonly string[])
  * 組裝轉發用 token 序列：`_` 保留未知 token 的原始相對順序，
  * 已宣告的轉發選項則以 canonical 名稱還原
  */
-export function collectForwardArgs(parsed: ReturnType<typeof parseCliArgs>): string[]
+export function collectForwardArgs(parsed: IParsedYargs): string[]
 {
 	const forwardArgs: string[] = [];
 
-	/**
-	 * alias 形式 (如 `-u`) 已被 yargs 剝除，
-	 * 不還原即會在轉發時遺失該測試選項
-	 */
-	if (parsed[OPTION_TEST_UPDATE_SNAPSHOTS])
+	for (const [key, value] of Object.entries(CLI_REMAP))
 	{
-		forwardArgs.push(`--${OPTION_TEST_UPDATE_SNAPSHOTS}`);
+		if (parsed[key])
+		{
+			forwardArgs.push(value);
+		}
 	}
 
 	forwardArgs.push(...parsed._.map(String));

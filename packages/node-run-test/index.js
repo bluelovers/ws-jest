@@ -20,6 +20,6 @@ async function run(rawArgs) {
     if (parsed.interactive) {
         parsed['test-reporter'] = await (0, tty_interactive_1.resolveTestReporter)(parsed);
     }
-    (0, spawn_test_runner_1.spawnTestRunner)(mode, (0, rewrite_test_args_1.rewriteTestArgs)(parsed), parsed);
+    return (0, spawn_test_runner_1.spawnTestRunner)(mode, (0, rewrite_test_args_1.rewriteTestArgs)(parsed), parsed);
 }
 //# sourceMappingURL=index.js.map

@@ -26,5 +26,6 @@ function spawnTestRunner(mode, args, options = {}) {
     }
     const result = (0, cross_spawn_extra_1.sync)(runnerBin, args, spawnSyncOptions);
     node_process_1.default.exitCode = (_a = result.status) !== null && _a !== void 0 ? _a : 1;
+    return result;
 }
 //# sourceMappingURL=spawn-test-runner.js.map

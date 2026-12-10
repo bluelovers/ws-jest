@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
 import { run } from '../index';
+import { hideBin } from 'yargs/helpers';
 
-void run(process.argv.slice(2));
+void run(hideBin(process.argv));

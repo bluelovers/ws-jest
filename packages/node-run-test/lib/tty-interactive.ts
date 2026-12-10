@@ -79,10 +79,10 @@ const REPORTER_SELECT_OPTIONS = [
 
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，
- * 互動式終端 (TTY) 且未設定時以清單詢問，非互動環境維持未設定以免阻塞 CI
+ * 互動式終端 (TTY) 且未設定時以多選清單詢問，非互動環境維持未設定以免阻塞 CI
  *
  * @param current - 使用者已設定的 reporter 清單
- * @returns 最終生效的 reporter 清單；選擇 none 或取消時為空陣列
+ * @returns 最終生效的 reporter 清單；取消或僅選 none 時為空陣列
  */
 export async function resolveTestReporter(parsed?: IParsedYargs): Promise<string[]>
 {
@@ -99,23 +99,22 @@ export async function resolveTestReporter(parsed?: IParsedYargs): Promise<string
 	/**
 	 * 非互動環境（CI 等）無人可回應選單，維持未設定以免行程阻塞
 	 */
-	if (!process.stdin.isTTY)
+	if (process.stdin.isTTY)
 	{
-		return [];
+		const selected = await p.multiselect({
+			message: 'Select test reporters',
+			options: [...REPORTER_SELECT_OPTIONS],
+		});
+
+		/**
+		 * 取消（Ctrl+C）與僅選 none 皆回傳空陣列，沿用 node 預設輸出；
+		 * 混選時 none 的空值被過濾，不輸出對應旗標
+		 */
+		if (!p.isCancel(selected) && selected?.length)
+		{
+			return selected.filter(Boolean);
+		}
 	}
 
-	const selected = await p.select({
-		message: 'Select test reporter',
-		options: [...REPORTER_SELECT_OPTIONS],
-	});
-
-	/**
-	 * 取消（Ctrl+C）與 none 皆視為不設定，沿用 node 預設輸出
-	 */
-	if (p.isCancel(selected) || !selected)
-	{
-		return [];
-	}
-
-	return [selected];
+	return [];
 }

@@ -1,4 +1,7 @@
+/// <reference types="jest" />
 import { toBeZero } from '../../lib/matchers/toBeZero';
+
+process.env['NO_COLOR'] = '1';
 
 expect.extend({
 	toBeZero,

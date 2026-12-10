@@ -40,7 +40,7 @@ export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
 	return selectedMode;
 }
 
-/** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱 */
+/** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱與自訂 reporter 模組 */
 const REPORTER_SELECT_OPTIONS = [
 	{
 		label: 'none',
@@ -71,6 +71,11 @@ const REPORTER_SELECT_OPTIONS = [
 		label: 'lcov',
 		value: 'lcov',
 		hint: 'LCOV coverage report when used with the coverage flag',
+	},
+	{
+		label: 'maybe',
+		value: 'node-test-maybe/reporter.js',
+		hint: 'Maybe-aware reporter; requires node-test-maybe to be installed',
 	},
 ] satisfies { label: string; value: string; hint: string }[];
 

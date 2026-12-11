@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.23](https://github.com/bluelovers/ws-jest/compare/@bluelovers/jest-config@1.1.22...@bluelovers/jest-config@1.1.23) (2026-12-11)
+
+
+
+### 📦　Code Refactoring
+
+* **@bluelovers/jest-config:** 優化 postversion 腳本邏輯 ([9926dbe](https://github.com/bluelovers/ws-jest/commit/9926dbed43c0a6e6b4690e6e47dbcd9d9d9df77f))
+
+
+### 🛠　Build System
+
+* **dist:** update build ([20ddd5d](https://github.com/bluelovers/ws-jest/commit/20ddd5d3c30cbba11642552a8d6d0f1b7728ce27))
+* **dist:** update build ([317e31f](https://github.com/bluelovers/ws-jest/commit/317e31fa60a20e0b9692706e7add8a9882daf4de))
+
+
 ## [1.1.22](https://github.com/bluelovers/ws-jest/compare/@bluelovers/jest-config@1.1.21...@bluelovers/jest-config@1.1.22) (2026-12-11)
 
 

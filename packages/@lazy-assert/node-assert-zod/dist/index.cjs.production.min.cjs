@@ -4,25 +4,30 @@ Object.defineProperty(exports, "__esModule", {
   value: !0
 });
 
-var t = require("node:test"), e = require("zod");
+var e = require("node:test"), t = require("zod");
 
-function testMatchSchema(t, s, a, r) {
-  const c = a.safeParse(s);
-  c.success || (r || (r = "Schema 驗證失敗"), t.assert.fail(`${r}:\n${e.z.prettifyError(c.error)}`));
+function testMatchSchema(e, a, r, s) {
+  const i = r.safeParse(a);
+  i.success || (s || (s = "Schema validation failed"), e.assert.fail(`${s}:\n${t.z.prettifyError(i.error)}`));
 }
 
-function testPartialMatchSchema(t, s, a, r) {
-  testMatchSchema(t, s, e.z.deepPartial(a), r || "Partial Schema 驗證失敗");
+function testPartialMatchSchema(e, a, r, s) {
+  testMatchSchema(e, a, t.z.deepPartial(r), s || "Partial schema validation failed");
 }
 
 function testAssertRegisterZod() {
-  t.test.assert.register("matchSchema", function(t, e, s) {
-    return testMatchSchema(this, t, e, s);
-  }), t.test.assert.register("partialMatchSchema", function(t, e, s) {
-    return testPartialMatchSchema(this, t, e, s);
+  e.test.assert.register("matchSchema", function(e, t, a) {
+    return testMatchSchema(this, e, t, a);
+  }), e.test.assert.register("partialMatchSchema", function(e, t, a) {
+    return testPartialMatchSchema(this, e, t, a);
   });
 }
 
 exports.default = testAssertRegisterZod, exports.testAssertRegisterZod = testAssertRegisterZod, 
-exports.testMatchSchema = testMatchSchema, exports.testPartialMatchSchema = testPartialMatchSchema;
+exports.testMatchSchema = testMatchSchema, exports.testPartialMatchSchema = testPartialMatchSchema, 
+exports.zodParseDeepPartial = function zodParseDeepPartial(e, a) {
+  return t.z.deepPartial(e).parse(a);
+}, exports.zodSafeParseDeepPartial = function zodSafeParseDeepPartial(e, a) {
+  return t.z.deepPartial(e).safeParse(a);
+};
 //# sourceMappingURL=index.cjs.production.min.cjs.map

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.3](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.2...node-run-test@1.0.3) (2026-12-11)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([023b629](https://github.com/bluelovers/ws-jest/commit/023b62952b29bdeda3dde50ba90f8ba10d35bcf1))
+
+
 ## [1.0.2](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.1...node-run-test@1.0.2) (2026-12-11)
 
 

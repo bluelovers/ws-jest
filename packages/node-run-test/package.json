@@ -1,6 +1,6 @@
 {
   "name": "node-run-test",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Run Node.js test files by forwarding patterns and flags to node --test or tsx --test",
   "keywords": [
     "node:test",

@@ -1,6 +1,6 @@
 {
   "name": "jest-extended-extra",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "description": "Jest extended matchers collection for numeric types / Jest 擴展數字型別匹配器集合",
   "keywords": [
     "assert",
@@ -65,8 +65,8 @@
   },
   "dependencies": {
     "@lazy-assert/check-basic": "^1.0.15",
-    "@lazy-assert/jest-util": "^1.0.9",
+    "@lazy-assert/jest-util": "^1.0.10",
     "check-types": "^11.2.3",
-    "jest-install-matcher-extends": "^1.0.19"
+    "jest-install-matcher-extends": "^1.0.20"
   }
 }

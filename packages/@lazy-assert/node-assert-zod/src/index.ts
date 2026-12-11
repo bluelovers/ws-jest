@@ -97,6 +97,42 @@ export function testPartialMatchSchema<T extends z.ZodType>(t: TestContext, actu
 }
 
 /**
+ * 以 deep-partial Schema 解析 (Parse) actual：僅要求實際出現的欄位符合 schema，失敗時拋出 ZodError
+ *
+ * @example
+ * ```ts
+ * const ConfigSchema = z.object({ port: z.number(), server: z.object({ host: z.string() }) });
+ *
+ * zodParseDeepPartial(ConfigSchema, { server: {} });
+ * ```
+ */
+export function zodParseDeepPartial<T extends z.ZodType>(schema: T, actual: IZodTypeActualInput<NoInfer<T>>)
+{
+	return z.deepPartial(schema).parse(actual);
+}
+
+/**
+ * 以 deep-partial Schema 安全解析 (Safe Parse) actual：僅要求實際出現的欄位符合 schema，
+ * 不拋出錯誤，改以回傳值表達成功與否，由呼叫端決定後續處理
+ *
+ * @example
+ * ```ts
+ * const ConfigSchema = z.object({ port: z.number(), server: z.object({ host: z.string() }) });
+ *
+ * const result = zodSafeParseDeepPartial(ConfigSchema, { server: {} });
+ *
+ * if (!result.success)
+ * {
+ * 	throw result.error;
+ * }
+ * ```
+ */
+export function zodSafeParseDeepPartial<T extends z.ZodType>(schema: T, actual: IZodTypeActualInput<NoInfer<T>>)
+{
+	return z.deepPartial(schema).safeParse(actual);
+}
+
+/**
  * 將 matchSchema 與 partialMatchSchema 註冊 (Register) 至 node:test 的 test.assert；測試須於使用前呼叫
  *
  * @example

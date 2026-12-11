@@ -6,24 +6,24 @@ Convert a Zod schema into a partial schema, recursively (deep) or first-level on
 
 ```bash
 # Using yarn
-yarn add zod-deep-partial
+yarn add zod-deep-partial2
 
 # Using yarn-tool
-yarn-tool add zod-deep-partial
+yarn-tool add zod-deep-partial2
 # yt is an alias for yarn-tool
-yt add zod-deep-partial
+yt add zod-deep-partial2
 
 # Using pnpm
-pnpm add zod-deep-partial
+pnpm add zod-deep-partial2
 
 # Using npm
-npm install zod-deep-partial
+npm install zod-deep-partial2
 ```
 
 ## Usage
 
 ```ts
-import { zodToDeepPartial, zodToPartial } from "zod-deep-partial";
+import { zodToDeepPartial, zodToPartial } from "zod-deep-partial2";
 import { z } from "zod";
 
 const schema = z.object({

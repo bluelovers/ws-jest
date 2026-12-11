@@ -1,5 +1,5 @@
 {
-  "name": "zod-deep-partial",
+  "name": "zod-deep-partial2",
   "version": "1.0.0",
   "description": "Convert a Zod schema into a partial schema, recursively (deep) or first-level only",
   "keywords": [

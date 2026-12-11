@@ -87,7 +87,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "ts-type": "^3.0.24"
+    "ts-type": "^3.0.25"
   },
   "devDependencies": {
     "@jest/types": "^30.5.1",

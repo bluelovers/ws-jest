@@ -84,13 +84,13 @@
     "jest-store-log": "^1.3.0",
     "jest-tsd-transform": "^1.1.3",
     "ts-jest": "^29.4.15",
-    "ts-type": "^3.0.24",
+    "ts-type": "^3.0.25",
     "typescript": "<7 >=6.0.3",
     "upath2": "^3.1.29"
   },
   "devDependencies": {
     "@bluelovers/conventional-changelog-bluelovers": "^5.0.30",
-    "@bluelovers/jest-config": "^1.1.20",
+    "@bluelovers/jest-config": "^1.1.23",
     "@bluelovers/tsconfig": "^2.0.3",
     "@types/bluebird": "^3.5.42",
     "@types/chai": "^5.2.3",

@@ -1,0 +1,29 @@
+exports[`zodToDeepPartial > 巢狀物件各層欄位皆可省略，型別仍受約束 1`] = `
+{
+  "empty": true,
+  "nestedEmpty": true,
+  "memoNull": true,
+  "invalidAge": false
+}
+`;
+
+exports[`zodToDeepPartial > 根層陣列元素維持必填 1`] = `
+{
+  "elementUndefined": false
+}
+`;
+
+exports[`zodToPartial > 僅第一層欄位可省略，巢狀物件維持必填 1`] = `
+{
+  "empty": true,
+  "nestedEmpty": false,
+  "nestedComplete": true
+}
+`;
+
+exports[`zodToPartial > 根層陣列元素與其他 schema 整體轉為可選 1`] = `
+{
+  "arrayElementUndefined": true,
+  "stringUndefined": true
+}
+`;

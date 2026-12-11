@@ -1,6 +1,5 @@
 
-import { Argv } from 'yargs';
-import yargs from 'yargs';
+import yargs, { Argv } from 'yargs';
 
 import { IUnpackYargsSync, IUnpackYargsSyncPartial, IYargsSync } from '@yarn-tool/types';
 
@@ -16,7 +15,7 @@ type IReturnYargs = ReturnType<typeof setupToYargs>;
 /** yargs 解析結果 (Parsed Argv)：自有選項、已宣告轉發選項與未知 token `_` */
 export type IParsedYargs = IUnpackYargsSyncPartial<IReturnYargs>;
 
-export function setupToYargs<T>(yargs: Argv<T>)
+export function setupToYargs<const T>(yargs: Argv<T>)
 {
 	const _return = yargs
 		.option('cwd', {

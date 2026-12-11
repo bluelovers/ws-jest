@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.2](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.1...node-run-test@1.0.2) (2026-12-11)
+
+
+
+### ✨　Features
+
+* **node-run-test:** 支援以指定工作目錄解析環境變數檔案 ([767197e](https://github.com/bluelovers/ws-jest/commit/767197ec013e67517a8a1f2402a9d83ab15bc852))
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 在 setupToYargs 使用 const type parameter ([8e90cff](https://github.com/bluelovers/ws-jest/commit/8e90cff464c15e3d14db79a89cb56292c9cea187))
+* **node-run-test:** 優化環境變數解析邏輯並重構核心函式 ([c4afd7d](https://github.com/bluelovers/ws-jest/commit/c4afd7d66f503de6322700805b11898dbc18b32b))
+
+
+### 🚨　Tests
+
+* **node-run-test:** 更新環境變數測試的斷言方式 ([6d03e29](https://github.com/bluelovers/ws-jest/commit/6d03e295168d358a154e5f094834302a78c91c47))
+
+
+### 🛠　Build System
+
+* update build ([6bff8bc](https://github.com/bluelovers/ws-jest/commit/6bff8bc9d1047d249c6bf70d88d44b8ae17551dc))
+
+
+### ♻️　Chores
+
+* **node-run-test:** 移除未使用的依賴套件 node-test-maybe ([ae148bf](https://github.com/bluelovers/ws-jest/commit/ae148bf3df6d546335a230e635f882358f6b1396))
+
+
 ## 1.0.1 (2026-12-10)
 
 

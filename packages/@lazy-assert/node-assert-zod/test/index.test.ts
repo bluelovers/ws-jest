@@ -19,7 +19,10 @@ test('matchSchema: rejects data violating schema', (t: TestContext) =>
 
 	t.assert.throws(() =>
 	{
-		t.assert.matchSchema({ port: '3000' } as any, ConfigSchema);
+		t.assert.matchSchema({
+			// @ts-expect-error - port should be number
+			port: '3000'
+		}, ConfigSchema);
 	});
 });
 
@@ -50,6 +53,9 @@ test('partialMatchSchema: rejects present field violating schema', (t: TestConte
 
 	t.assert.throws(() =>
 	{
-		t.assert.partialMatchSchema({ server: { host: 123 as any } }, ConfigSchema);
+		t.assert.partialMatchSchema({ server: {
+			// @ts-expect-error - host should be string
+			host: 123
+		} }, ConfigSchema);
 	});
 });

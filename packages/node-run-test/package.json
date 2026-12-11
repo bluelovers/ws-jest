@@ -30,6 +30,7 @@
   "type": "commonjs",
   "main": "index.js",
   "bin": {
+    "ntest": "./bin/node-run-test.js",
     "node-run-test": "./bin/node-run-test.js"
   },
   "scripts": {

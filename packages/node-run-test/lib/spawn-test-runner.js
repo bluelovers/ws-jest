@@ -13,12 +13,13 @@ function spawnTestRunner(mode, args, options = {}) {
     var _a;
     let { cwd, verbose } = options;
     const runnerBin = mode === yargs_setting_1.EnumRunMode.tsx ? yargs_setting_1.EnumRunMode.tsx : yargs_setting_1.EnumRunMode.node;
-    cwd || (cwd = node_process_1.default.cwd());
+    cwd !== null && cwd !== void 0 ? cwd : (cwd = node_process_1.default.cwd());
     let spawnSyncOptions = {
         cwd,
         stdio: 'inherit',
         encoding: options.encoding,
         stripAnsi: options.stripAnsi,
+        env: options.env,
     };
     if (verbose) {
         (cwd === null || cwd === void 0 ? void 0 : cwd.length) && console.log('cwd:', cwd);

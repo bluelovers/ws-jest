@@ -34,6 +34,23 @@ function setupToYargs(yargs) {
         describe: 'Strip ANSI escape sequences from spawned output',
     })
         /**
+         * 環境變數選項 (Environment Option)：載入 .env 檔案並覆寫子行程環境變數，
+         * 屬本套件自有行為，不轉發給 runner
+         */
+        .option('findEnv', {
+        boolean: true,
+        describe: 'Search for .env files automatically',
+    })
+        .option('envVar', {
+        string: true,
+        array: true,
+        describe: 'Override an environment variable as key=value; can be specified multiple times',
+    })
+        .option('envFile', {
+        string: true,
+        describe: 'Env file to load; takes precedence over --find-env',
+    })
+        /**
          * 本套件自有行為選項 (Own Behaviour Option)：僅控制是否輸出命令列，不轉發給 runner
          */
         .option('verbose', {
@@ -72,7 +89,7 @@ function setupToYargs(yargs) {
         array: true,
         describe: 'Test reporter; can be specified multiple times',
     })
-        .option('filePattern', {
+        .option('file', {
         string: true,
         array: true,
         describe: 'Glob pattern for selecting test files; can be specified multiple times',

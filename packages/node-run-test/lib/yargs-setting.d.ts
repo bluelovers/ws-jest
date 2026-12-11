@@ -1,4 +1,4 @@
-import { Argv } from 'yargs';
+import yargs, { Argv } from 'yargs';
 import { IUnpackYargsSyncPartial, IYargsSync } from '@yarn-tool/types';
 /** 執行模式 (Execution Mode)：以 node 原生 runner 或 tsx 撈送測試 */
 export declare enum EnumRunMode {
@@ -8,7 +8,7 @@ export declare enum EnumRunMode {
 type IReturnYargs = ReturnType<typeof setupToYargs>;
 /** yargs 解析結果 (Parsed Argv)：自有選項、已宣告轉發選項與未知 token `_` */
 export type IParsedYargs = IUnpackYargsSyncPartial<IReturnYargs>;
-export declare function setupToYargs<T>(yargs: Argv<T>): IYargsSync<Argv<T & {
+export declare function setupToYargs<const T>(yargs: Argv<T>): IYargsSync<yargs.Argv<T & {
     cwd: string;
 } & {
     mode: EnumRunMode;
@@ -16,6 +16,12 @@ export declare function setupToYargs<T>(yargs: Argv<T>): IYargsSync<Argv<T & {
     encoding: string;
 } & {
     stripAnsi: boolean;
+} & {
+    findEnv: boolean;
+} & {
+    envVar: string[];
+} & {
+    envFile: string;
 } & {
     verbose: boolean;
 } & {
@@ -27,7 +33,7 @@ export declare function setupToYargs<T>(yargs: Argv<T>): IYargsSync<Argv<T & {
 } & {
     "test-reporter": string[];
 } & {
-    filePattern: string[];
+    file: string[];
 } & {
     test: boolean;
 }>>;

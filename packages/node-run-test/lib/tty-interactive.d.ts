@@ -6,9 +6,9 @@ import { EnumRunMode, IParsedYargs } from './yargs-setting';
 export declare function resolveMode(explicitMode?: string): Promise<EnumRunMode>;
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，
- * 互動式終端 (TTY) 且未設定時以清單詢問，非互動環境維持未設定以免阻塞 CI
+ * 互動式終端 (TTY) 且未設定時以多選清單詢問，非互動環境維持未設定以免阻塞 CI
  *
  * @param current - 使用者已設定的 reporter 清單
- * @returns 最終生效的 reporter 清單；選擇 none 或取消時為空陣列
+ * @returns 最終生效的 reporter 清單；取消或僅選 none 時為空陣列
  */
 export declare function resolveTestReporter(parsed?: IParsedYargs): Promise<string[]>;

@@ -19,20 +19,19 @@ async function resolveMode(explicitMode) {
     if (explicitMode === yargs_setting_1.EnumRunMode.node || explicitMode === yargs_setting_1.EnumRunMode.tsx) {
         return explicitMode;
     }
-    if (!node_process_1.default.stdin.isTTY) {
-        return yargs_setting_1.EnumRunMode.tsx;
+    if (node_process_1.default.stdin.isTTY) {
+        const selectedMode = await p.select({
+            message: 'Select execution mode',
+            options: [
+                { label: yargs_setting_1.EnumRunMode.node, value: yargs_setting_1.EnumRunMode.node },
+                { label: yargs_setting_1.EnumRunMode.tsx, value: yargs_setting_1.EnumRunMode.tsx },
+            ],
+        });
+        if (!p.isCancel(selectedMode) && selectedMode) {
+            return selectedMode;
+        }
     }
-    const selectedMode = await p.select({
-        message: 'Select execution mode',
-        options: [
-            { label: yargs_setting_1.EnumRunMode.node, value: yargs_setting_1.EnumRunMode.node },
-            { label: yargs_setting_1.EnumRunMode.tsx, value: yargs_setting_1.EnumRunMode.tsx },
-        ],
-    });
-    if (p.isCancel(selectedMode)) {
-        return yargs_setting_1.EnumRunMode.node;
-    }
-    return selectedMode;
+    return yargs_setting_1.EnumRunMode.node;
 }
 /** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱與自訂 reporter 模組 */
 const REPORTER_SELECT_OPTIONS = [
@@ -74,10 +73,10 @@ const REPORTER_SELECT_OPTIONS = [
 ];
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，
- * 互動式終端 (TTY) 且未設定時以清單詢問，非互動環境維持未設定以免阻塞 CI
+ * 互動式終端 (TTY) 且未設定時以多選清單詢問，非互動環境維持未設定以免阻塞 CI
  *
  * @param current - 使用者已設定的 reporter 清單
- * @returns 最終生效的 reporter 清單；選擇 none 或取消時為空陣列
+ * @returns 最終生效的 reporter 清單；取消或僅選 none 時為空陣列
  */
 async function resolveTestReporter(parsed) {
     const current = parsed === null || parsed === void 0 ? void 0 : parsed['test-reporter'];
@@ -90,19 +89,19 @@ async function resolveTestReporter(parsed) {
     /**
      * 非互動環境（CI 等）無人可回應選單，維持未設定以免行程阻塞
      */
-    if (!node_process_1.default.stdin.isTTY) {
-        return [];
+    if (node_process_1.default.stdin.isTTY) {
+        const selected = await p.multiselect({
+            message: 'Select test reporters',
+            options: [...REPORTER_SELECT_OPTIONS],
+        });
+        /**
+         * 取消（Ctrl+C）與僅選 none 皆回傳空陣列，沿用 node 預設輸出；
+         * 混選時 none 的空值被過濾，不輸出對應旗標
+         */
+        if (!p.isCancel(selected) && (selected === null || selected === void 0 ? void 0 : selected.length)) {
+            return selected.filter(Boolean);
+        }
     }
-    const selected = await p.select({
-        message: 'Select test reporter',
-        options: [...REPORTER_SELECT_OPTIONS],
-    });
-    /**
-     * 取消（Ctrl+C）與 none 皆視為不設定，沿用 node 預設輸出
-     */
-    if (p.isCancel(selected) || !selected) {
-        return [];
-    }
-    return [selected];
+    return [];
 }
 //# sourceMappingURL=tty-interactive.js.map

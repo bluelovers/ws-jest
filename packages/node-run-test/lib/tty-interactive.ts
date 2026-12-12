@@ -10,9 +10,13 @@ import { EnumRunMode, IRunParsedYargs } from './yargs-setting';
  * 可用性由 isCI、標準輸入 TTY 與 NRT_DISABLE_INTERACTIVE 判定，
  * 非互動環境不詢問以免阻塞 CI；未取得結果時回傳 undefined，
  * 預設值由 resolveRunOptions 套用
+ *
+ * @param parsed - yargs 解析結果；mode 顯式值與 interactive 可用性皆取自於此
  */
-export async function resolveMode(explicitMode?: string): Promise<EnumRunMode | undefined>
+export async function resolveMode(parsed: IRunParsedYargs): Promise<EnumRunMode | undefined>
 {
+	const explicitMode = parsed.mode;
+
 	/**
 	 * yargs 的 `choices` 已於解析期攔截非法值，
 	 * 此處僅負責區分「未指定」並收窄為 enum 型別
@@ -22,7 +26,7 @@ export async function resolveMode(explicitMode?: string): Promise<EnumRunMode | 
 		return explicitMode;
 	}
 
-	if (isNrtInteractiveAvailable())
+	if (isNrtInteractiveAvailable(parsed))
 	{
 		const selectedMode = await p.select({
 			message: 'Select execution mode',
@@ -121,11 +125,12 @@ const PATTERN_SELECT_OPTIONS = [
  * 決定測試 pattern (Test Pattern)：interactive 可用時以多選清單詢問，
  * 是否已提供 pattern 由呼叫端判定；非互動環境不詢問以免阻塞 CI
  *
+ * @param parsed - yargs 解析結果；interactive 選項參與可用性判定
  * @returns 選取的 glob 清單；取消、僅選 none 或非互動環境時為空陣列，維持 node 預設
  */
-export async function resolveTestPattern(): Promise<string[]>
+export async function resolveTestPattern(parsed?: IRunParsedYargs): Promise<string[]>
 {
-	if (!isNrtInteractiveAvailable())
+	if (!isNrtInteractiveAvailable(parsed))
 	{
 		return [];
 	}
@@ -167,10 +172,10 @@ export async function resolveTestReporter(parsed?: IRunParsedYargs): Promise<str
 	}
 
 	/**
-	 * 非互動環境（CI、非 TTY 或 NRT_DISABLE_INTERACTIVE 停用）無人可回應選單，
-	 * 維持未設定以免行程阻塞
+	 * 非互動環境（CI、非 TTY、NRT_DISABLE_INTERACTIVE 停用或 --no-interactive）
+	 * 無人可回應選單，維持未設定以免行程阻塞
 	 */
-	if (isNrtInteractiveAvailable())
+	if (isNrtInteractiveAvailable(parsed))
 	{
 		const selected = await p.multiselect({
 			message: 'Select test reporters',

@@ -6,6 +6,7 @@ import process from 'node:process';
 import { isCI } from 'ci-info';
 
 import { isNrtInteractiveAvailable, resolveNrtStripAnsi } from '../lib/types/env';
+import { parseCliArgs } from '../lib/yargs-setting';
 
 /** NRT 環境變數鍵 (NRT Env Key)：測試期間暫存與還原的目標 */
 const NRT_ENV_KEYS = [
@@ -100,6 +101,69 @@ describe('NRT 環境變數 (NRT Env)', () =>
 			process.env.NRT_STRIP_ANSI = 'off';
 
 			t.assert.strictEqual(resolveNrtStripAnsi(), false);
+		});
+	});
+
+	describe('verbose 操作 (Verbose Operation)', () =>
+	{
+		test('可用時回傳 true 並預設開啟 verbose', (t: TestContext) =>
+		{
+			/** 強制可用，使判定不依賴執行環境的 CI / TTY 狀態 */
+			process.env.NRT_DISABLE_INTERACTIVE = '0';
+
+			const parsed = parseCliArgs([]);
+
+			t.assert.strictEqual(isNrtInteractiveAvailable(parsed), true);
+			t.assert.strictEqual(parsed.verbose, true);
+		});
+
+		test('不可用時回傳 false 且不操作 verbose', (t: TestContext) =>
+		{
+			process.env.NRT_DISABLE_INTERACTIVE = '1';
+
+			const parsed = parseCliArgs([]);
+
+			t.assert.strictEqual(isNrtInteractiveAvailable(parsed), false);
+			t.assert.strictEqual(parsed.verbose, undefined);
+		});
+
+		test('--no-interactive 明確停用時回傳 false 且不操作 verbose', (t: TestContext) =>
+		{
+			const parsed = parseCliArgs(['--no-interactive']);
+
+			t.assert.strictEqual(isNrtInteractiveAvailable(parsed), false);
+			t.assert.strictEqual(parsed.verbose, undefined);
+		});
+
+		test('disableOperateVerbose 時回傳 true 但不更新 verbose', (t: TestContext) =>
+		{
+			process.env.NRT_DISABLE_INTERACTIVE = '0';
+
+			const parsed = parseCliArgs([]);
+
+			t.assert.strictEqual(
+				isNrtInteractiveAvailable(parsed, { disableOperateVerbose: true }),
+				true,
+			);
+			t.assert.strictEqual(parsed.verbose, undefined);
+		});
+
+		test('使用者明確設定 verbose 時維持原值', (t: TestContext) =>
+		{
+			process.env.NRT_DISABLE_INTERACTIVE = '0';
+
+			const parsed = parseCliArgs(['--no-verbose']);
+
+			isNrtInteractiveAvailable(parsed);
+
+			t.assert.strictEqual(parsed.verbose, false);
+		});
+
+		test('未提供 parsed 時僅回傳可用性', (t: TestContext) =>
+		{
+			process.env.NRT_DISABLE_INTERACTIVE = '0';
+
+			t.assert.strictEqual(isNrtInteractiveAvailable(), true);
 		});
 	});
 });

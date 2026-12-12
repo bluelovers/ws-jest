@@ -2,10 +2,12 @@ import process from 'node:process';
 // @ts-ignore
 import * as p from '@clack/prompts';
 
+import { isNrtInteractiveAvailable } from './types/env';
 import { EnumRunMode, IRunParsedYargs } from './yargs-setting';
 
 /**
- * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於互動式終端 (TTY) 詢問，
+ * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於可用的互動環境詢問，
+ * 可用性由 isCI、標準輸入 TTY 與 NRT_DISABLE_INTERACTIVE 判定，
  * 非互動環境不詢問以免阻塞 CI；未取得結果時回傳 undefined，
  * 預設值由 resolveRunOptions 套用
  */
@@ -20,7 +22,7 @@ export async function resolveMode(explicitMode?: string): Promise<EnumRunMode | 
 		return explicitMode;
 	}
 
-	if (process.stdin.isTTY)
+	if (isNrtInteractiveAvailable())
 	{
 		const selectedMode = await p.select({
 			message: 'Select execution mode',
@@ -98,9 +100,10 @@ export async function resolveTestReporter(parsed?: IRunParsedYargs): Promise<str
 	}
 
 	/**
-	 * 非互動環境（CI 等）無人可回應選單，維持未設定以免行程阻塞
+	 * 非互動環境（CI、非 TTY 或 NRT_DISABLE_INTERACTIVE 停用）無人可回應選單，
+	 * 維持未設定以免行程阻塞
 	 */
-	if (process.stdin.isTTY)
+	if (isNrtInteractiveAvailable())
 	{
 		const selected = await p.multiselect({
 			message: 'Select test reporters',

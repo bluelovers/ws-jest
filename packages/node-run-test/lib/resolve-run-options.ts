@@ -11,7 +11,7 @@ import { ITSRequiredWith } from 'ts-type';
  * @param decidedMode - resolveMode 已決定的模式；取消或非互動環境時為 undefined
  * @returns cwd 與 mode 已修正的解析結果
  */
-export function resolveRunOptions<T extends IRunParsedYargs>(parsed: T, decidedMode?: EnumRunMode): ITSRequiredWith<T, 'cwd' | 'mode'>
+export function resolveRunOptions(parsed: IRunParsedYargs, decidedMode?: EnumRunMode): ITSRequiredWith<IRunParsedYargs, 'cwd' | 'mode'>
 {
 	return {
 		...parsed,

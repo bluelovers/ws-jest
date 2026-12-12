@@ -1,6 +1,7 @@
 import { sync as spawnSync, type SpawnSyncOptions } from 'cross-spawn-extra';
 import process from 'node:process';
 
+import { resolveNrtStripAnsi } from './types/env';
 import { EnumRunMode, IRunParsedYargs } from './yargs-setting';
 import { ITSRequiredWith } from 'ts-type';
 
@@ -26,7 +27,7 @@ export function spawnTestRunner(mode: EnumRunMode, args: readonly string[], opti
 		cwd,
 		stdio: 'inherit',
 		encoding: options.encoding,
-		stripAnsi: options.stripAnsi,
+		stripAnsi: resolveNrtStripAnsi() ?? options.stripAnsi,
 		env: options.env,
 	};
 

@@ -1,3 +1,4 @@
+import { ITSPartialRecord } from 'ts-type';
 import { IRunParsedYargs } from './yargs-setting';
 
 /** 已宣告的轉發選項 (Declared Forward Option) → 轉發時輸出的 node 原生參數 */
@@ -14,7 +15,7 @@ const CLI_REMAP = {
 		flag: '--test-reporter',
 		takesValue: true,
 	},
-} as const satisfies Record<keyof IRunParsedYargs, { flag: string, takesValue: boolean }>;
+} as const satisfies ITSPartialRecord<keyof IRunParsedYargs, { flag: string, takesValue: boolean }>;
 
 /** 依 `CLI_REMAP` 將已宣告的轉發選項還原為 node 原生參數 (Native Flag) */
 export function collectRemappedArgs(parsed: IRunParsedYargs): string[]

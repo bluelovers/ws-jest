@@ -5,14 +5,15 @@ import process from 'node:process';
 
 import { isCI } from 'ci-info';
 
-import { isNrtInteractiveAvailable, resolveNrtStripAnsi } from '../lib/types/env';
+import { INrtProcessEnv, isNrtInteractiveAvailable, resolveNrtStripAnsi } from '../lib/types/env';
 import { parseCliArgs } from '../lib/yargs-setting';
+import { ITSKnownKeys } from 'ts-type';
 
 /** NRT 環境變數鍵 (NRT Env Key)：測試期間暫存與還原的目標 */
 const NRT_ENV_KEYS = [
 	'NRT_DISABLE_INTERACTIVE',
 	'NRT_STRIP_ANSI',
-] as const;
+] as const satisfies ITSKnownKeys<INrtProcessEnv>[];
 
 describe('NRT 環境變數 (NRT Env)', () =>
 {

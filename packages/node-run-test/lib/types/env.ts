@@ -5,11 +5,26 @@ import { envBool2 } from 'env-bool';
 
 import { IRunParsedYargs } from '../yargs-setting';
 
+export interface INrtProcessEnv
+{
+	/**
+	 * 停用 interactive (Disable Interactive)：最高優先，明確設定時
+	 * 覆蓋 CI 與標準輸入 TTY 判定；真值停用、假值強制可用，
+	 * 未設定時依 isCI 與標準輸入 TTY 判定可用性
+	 */
+	NRT_DISABLE_INTERACTIVE?: string;
+	/**
+	 * 設定 stripAnsi (Set stripAnsi)：最高優先，覆蓋 CLI 選項；
+	 * 真值剝除子行程輸出的 ANSI 轉義序列，假值強制不剝除
+	 */
+	NRT_STRIP_ANSI?: string;
+}
+
 declare global
 {
 	namespace NodeJS
 	{
-		interface ProcessEnv
+		interface ProcessEnv extends INrtProcessEnv
 		{
 			/**
 			 * 停用 interactive (Disable Interactive)：最高優先，明確設定時

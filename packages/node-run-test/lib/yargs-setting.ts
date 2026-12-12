@@ -76,6 +76,7 @@ export function setupToYargs<const T>(yargs: Argv<T>)
 			alias: [
 				'u',
 				'updateSnapshot',
+				'update-snapshot',
 			],
 			describe: 'Update test snapshots',
 		})
@@ -93,6 +94,10 @@ export function setupToYargs<const T>(yargs: Argv<T>)
 		.option('test-reporter', {
 			string: true,
 			array: true,
+			alias: [
+				'reporters',
+				'reporter',
+			],
 			describe: 'Test reporter; can be specified multiple times',
 		})
 		.option('file', {

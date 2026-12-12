@@ -139,6 +139,24 @@ describe('rewriteTestArgs', () =>
 
 			t.assert.snapshot(actual);
 		});
+
+		test('--test-reporter 有輸入但沒有值', (t: TestContext) =>
+		{
+			const parsed = parseCliArgs(['--test-reporter']);
+			const actual = rewriteTestArgs(parsed);
+
+			/** 核心契約：`--test` 必為序列首 token */
+			t.assert.strictEqual(actual[0], '--test');
+
+			t.assert.snapshot({
+				keys: Object.keys(parsed),
+				key_exists: 'test-reporter' in parsed,
+				/** yargs 對「有選項但沒有值」的解析結果 */
+				parsed: parsed['test-reporter'],
+				/** 實際轉發給 runner 的序列 */
+				argv: actual,
+			});
+		});
 	});
 });
 

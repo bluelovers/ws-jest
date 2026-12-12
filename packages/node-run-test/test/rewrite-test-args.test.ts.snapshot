@@ -1,3 +1,21 @@
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > --test-reporter 有輸入但沒有值 1`] = `
+{
+  "keys": [
+    "_",
+    "test-reporter",
+    "reporters",
+    "reporter",
+    "testReporter",
+    "$0"
+  ],
+  "key_exists": true,
+  "parsed": [],
+  "argv": [
+    "--test"
+  ]
+}
+`;
+
 exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > pattern 與未知選項混用的轉發序列 1`] = `
 [
   "--test",

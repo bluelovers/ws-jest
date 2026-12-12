@@ -36,13 +36,11 @@ export async function run(rawArgs: readonly string[])
 	}
 
 	/**
-	 * 互動模式下未指定 reporter 時以清單詢問，
+	 * 測試報告器由 resolveTestReporter 自行決定：已設定則沿用，
+	 * `--test-reporter` 有輸入但沒有值或指定 `--interactive` 且可互動時以清單詢問，
 	 * 選擇結果寫回 resolved 供 rewriteTestArgs 轉發
 	 */
-	if (resolved.interactive)
-	{
-		resolved['test-reporter'] = await resolveTestReporter(resolved);
-	}
+	resolved['test-reporter'] = await resolveTestReporter(resolved);
 
 	return spawnTestRunner(resolved.mode, rewriteTestArgs(resolved), { ...resolved, env });
 }

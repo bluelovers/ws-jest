@@ -51,6 +51,27 @@ export function collectRemappedArgs(parsed: IRunParsedYargs): string[]
 	return remappedArgs;
 }
 
+/** `_` 開頭連續的非選項 token 之切分位置 (Pattern Split Index)：第一個選項的位置，無選項時為尾端 */
+function findPatternSplitIndex(unknownArgs: readonly string[]): number
+{
+	/**
+	 * pattern 僅認 `_` 開頭連續的非選項 token，遇第一個選項即停止；
+	 * 其後的 token 可能是選項的值，不得再誤判為 pattern
+	 */
+	const firstOptionIndex = unknownArgs.findIndex(token => token.startsWith('-'));
+
+	return firstOptionIndex === -1 ? unknownArgs.length : firstOptionIndex;
+}
+
+/**
+ * 判斷是否已提供 pattern (Has Pattern)：file 選項或 `_` 開頭的非選項 token 任一存在，
+ * 與 rewriteTestArgs 的 pattern 判定共用同一來源
+ */
+export function hasPattern(parsed: IRunParsedYargs): boolean
+{
+	return Boolean(parsed.file?.length) || findPatternSplitIndex(parsed._.map(String)) > 0;
+}
+
 /**
  * 組裝轉發用測試參數：先修正 pattern 位置，再還原已宣告的轉發選項，
  * 最後補上 `--test` 開頭
@@ -58,13 +79,7 @@ export function collectRemappedArgs(parsed: IRunParsedYargs): string[]
 export function rewriteTestArgs(parsed: IRunParsedYargs): string[]
 {
 	const unknownArgs = parsed._.map(String);
-
-	/**
-	 * pattern 僅認 `_` 開頭連續的非選項 token，遇第一個選項即停止；
-	 * 其後的 token 可能是選項的值，不得再誤判為 pattern
-	 */
-	const firstOptionIndex = unknownArgs.findIndex(token => token.startsWith('-'));
-	const splitIndex = firstOptionIndex === -1 ? unknownArgs.length : firstOptionIndex;
+	const splitIndex = findPatternSplitIndex(unknownArgs);
 	const patterns = [
 		...(parsed.file ?? []),
 		...unknownArgs.slice(0, splitIndex),

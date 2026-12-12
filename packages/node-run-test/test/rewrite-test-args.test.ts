@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { describe, test, type TestContext } from 'node:test';
 
-import { rewriteTestArgs } from '../lib/rewrite-test-args';
+import { hasPattern, rewriteTestArgs } from '../lib/rewrite-test-args';
 import { parseCliArgs } from '../lib/yargs-setting';
 
 /** 以 CLI 原始輸入取得最終轉發序列 (Forwarded Argv) */
@@ -139,5 +139,33 @@ describe('rewriteTestArgs', () =>
 
 			t.assert.snapshot(actual);
 		});
+	});
+});
+
+describe('hasPattern', () =>
+{
+	test('無任何參數時為 false', (t: TestContext) =>
+	{
+		t.assert.strictEqual(hasPattern(parseCliArgs([])), false);
+	});
+
+	test('位置 pattern 為 true', (t: TestContext) =>
+	{
+		t.assert.strictEqual(hasPattern(parseCliArgs(['foo.test.ts'])), true);
+	});
+
+	test('file 選項為 true', (t: TestContext) =>
+	{
+		t.assert.strictEqual(hasPattern(parseCliArgs(['--file=a/**'])), true);
+	});
+
+	test('僅未知選項時為 false', (t: TestContext) =>
+	{
+		t.assert.strictEqual(hasPattern(parseCliArgs(['--require', 'x'])), false);
+	});
+
+	test('第一個選項之後的 token 不算 pattern', (t: TestContext) =>
+	{
+		t.assert.strictEqual(hasPattern(parseCliArgs(['--require', 'x', 'foo.test.ts'])), false);
 	});
 });

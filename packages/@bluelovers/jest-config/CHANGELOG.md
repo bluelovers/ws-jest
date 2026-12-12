@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.24](https://github.com/bluelovers/ws-jest/compare/@bluelovers/jest-config@1.1.23...@bluelovers/jest-config@1.1.24) (2026-12-12)
+
+
+
+### 🛠　Build System
+
+* **config:** 優化測試指令與新增 node-run-test 二進位檔 ([2bc779f](https://github.com/bluelovers/ws-jest/commit/2bc779f449c63d0d477134374355c6d033e088d9))
+* **dist:** update build ([f0a58bc](https://github.com/bluelovers/ws-jest/commit/f0a58bcb02647ded8edebb33dfd17523e03aa394))
+
+
 ## [1.1.23](https://github.com/bluelovers/ws-jest/compare/@bluelovers/jest-config@1.1.22...@bluelovers/jest-config@1.1.23) (2026-12-11)
 
 

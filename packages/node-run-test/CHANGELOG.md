@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.4](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.3...node-run-test@1.0.4) (2026-12-12)
+
+
+
+### ✨　Features
+
+* **node-run-test:** 新增環境變數控制機制以優化執行行為 ([ce118ad](https://github.com/bluelovers/ws-jest/commit/ce118ad8cd2d21cb34d37079f59d4a03319b4106))
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 重構執行參數解析流程並優化型別定義 ([d1a9659](https://github.com/bluelovers/ws-jest/commit/d1a9659c3b6da9b2c5ff3414cb96260e9c90c780))
+
+
+### 🛠　Build System
+
+* update build ([aa52d41](https://github.com/bluelovers/ws-jest/commit/aa52d41f61ed4163ca9b6f87facd2126b38f66c1))
+* **config:** 優化測試指令與新增 node-run-test 二進位檔 ([2bc779f](https://github.com/bluelovers/ws-jest/commit/2bc779f449c63d0d477134374355c6d033e088d9))
+
+
+### ♻️　Chores
+
+* **node-run-test:** 新增 nrt 命令別名 ([512b46a](https://github.com/bluelovers/ws-jest/commit/512b46a50c94eea590ca78f57246f743f71fb002))
+
+
 ## [1.0.3](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.2...node-run-test@1.0.3) (2026-12-11)
 
 

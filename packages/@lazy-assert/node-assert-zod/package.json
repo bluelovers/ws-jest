@@ -81,7 +81,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "ts-type": "^3.0.25"
+    "ts-type": "^3.0.27"
   },
   "devDependencies": {
     "zod": "^4.6.7"

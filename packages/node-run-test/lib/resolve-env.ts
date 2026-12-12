@@ -4,7 +4,7 @@ import process from 'node:process';
 import { parse } from 'dotenv';
 import { globSearch } from 'glob-search';
 
-import { IParsedYargs } from './yargs-setting';
+import { IRunParsedYargs } from './yargs-setting';
 import path from 'node:path';
 
 /**
@@ -24,12 +24,12 @@ function applyEnvFile(target: NodeJS.ProcessEnv, source: Record<string, string>)
  * 檔案路徑與 .env 搜尋皆以 parsed.cwd 為基底
  * envFile 存在時優先於 findEnv，且檔案缺失直接拋錯
  */
-export async function resolveEnv(parsed: IParsedYargs): Promise<NodeJS.ProcessEnv>
+export async function resolveEnv(parsed: IRunParsedYargs): Promise<NodeJS.ProcessEnv>
 {
 	return resolveEnvCore(parsed, process.env);
 }
 
-export async function resolveEnvCore(parsed: IParsedYargs, env: NodeJS.ProcessEnv): Promise<NodeJS.ProcessEnv>
+export async function resolveEnvCore(parsed: IRunParsedYargs, env: NodeJS.ProcessEnv): Promise<NodeJS.ProcessEnv>
 {
 	env = { ...env };
 

@@ -2,6 +2,7 @@
 import yargs, { Argv } from 'yargs';
 
 import { IUnpackYargsSync, IUnpackYargsSyncPartial, IYargsSync } from '@yarn-tool/types';
+import { ITSOmitIndexSignatures } from 'ts-type';
 
 /** 執行模式 (Execution Mode)：以 node 原生 runner 或 tsx 撈送測試 */
 export enum EnumRunMode
@@ -13,7 +14,7 @@ export enum EnumRunMode
 type IReturnYargs = ReturnType<typeof setupToYargs>;
 
 /** yargs 解析結果 (Parsed Argv)：自有選項、已宣告轉發選項與未知 token `_` */
-export type IParsedYargs = IUnpackYargsSyncPartial<IReturnYargs>;
+export type IRunParsedYargs = ITSOmitIndexSignatures<IUnpackYargsSyncPartial<IReturnYargs>>;
 
 export function setupToYargs<const T>(yargs: Argv<T>)
 {
@@ -116,7 +117,7 @@ export function setupToYargs<const T>(yargs: Argv<T>)
  * 以 yargs 解析自有選項 (Own Options)；未知 token 與位置參數保留在 `_`，
  * 供 rewriteTestArgs 組裝轉發序列
  */
-export function parseCliArgs(args: readonly string[]): IParsedYargs
+export function parseCliArgs(args: readonly string[]): IRunParsedYargs
 {
 	return setupToYargs(
 		yargs([...args])

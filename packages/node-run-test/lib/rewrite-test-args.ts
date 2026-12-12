@@ -1,4 +1,4 @@
-import { IParsedYargs } from './yargs-setting';
+import { IRunParsedYargs } from './yargs-setting';
 
 /** 已宣告的轉發選項 (Declared Forward Option) → 轉發時輸出的 node 原生參數 */
 const CLI_REMAP = {
@@ -14,10 +14,10 @@ const CLI_REMAP = {
 		flag: '--test-reporter',
 		takesValue: true,
 	},
-} as const satisfies Record<keyof IParsedYargs, { flag: string, takesValue: boolean }>;
+} as const satisfies Record<keyof IRunParsedYargs, { flag: string, takesValue: boolean }>;
 
 /** 依 `CLI_REMAP` 將已宣告的轉發選項還原為 node 原生參數 (Native Flag) */
-export function collectRemappedArgs(parsed: IParsedYargs): string[]
+export function collectRemappedArgs(parsed: IRunParsedYargs): string[]
 {
 	const remappedArgs: string[] = [];
 
@@ -54,7 +54,7 @@ export function collectRemappedArgs(parsed: IParsedYargs): string[]
  * 組裝轉發用測試參數：先修正 pattern 位置，再還原已宣告的轉發選項，
  * 最後補上 `--test` 開頭
  */
-export function rewriteTestArgs(parsed: IParsedYargs): string[]
+export function rewriteTestArgs(parsed: IRunParsedYargs): string[]
 {
 	const unknownArgs = parsed._.map(String);
 

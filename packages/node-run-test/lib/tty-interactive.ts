@@ -2,13 +2,14 @@ import process from 'node:process';
 // @ts-ignore
 import * as p from '@clack/prompts';
 
-import { EnumRunMode, IParsedYargs } from './yargs-setting';
+import { EnumRunMode, IRunParsedYargs } from './yargs-setting';
 
 /**
  * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於互動式終端 (TTY) 詢問，
- * 非互動環境直接採預設值以免阻塞 CI
+ * 非互動環境不詢問以免阻塞 CI；未取得結果時回傳 undefined，
+ * 預設值由 resolveRunOptions 套用
  */
-export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
+export async function resolveMode(explicitMode?: string): Promise<EnumRunMode | undefined>
 {
 	/**
 	 * yargs 的 `choices` 已於解析期攔截非法值，
@@ -35,7 +36,7 @@ export async function resolveMode(explicitMode?: string): Promise<EnumRunMode>
 		}
 	}
 
-	return EnumRunMode.node;
+	return undefined;
 }
 
 /** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱與自訂 reporter 模組 */
@@ -84,7 +85,7 @@ const REPORTER_SELECT_OPTIONS = [
  * @param current - 使用者已設定的 reporter 清單
  * @returns 最終生效的 reporter 清單；取消或僅選 none 時為空陣列
  */
-export async function resolveTestReporter(parsed?: IParsedYargs): Promise<string[]>
+export async function resolveTestReporter(parsed?: IRunParsedYargs): Promise<string[]>
 {
 	const current = parsed?.['test-reporter'];
 

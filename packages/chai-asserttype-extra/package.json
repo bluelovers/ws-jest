@@ -75,7 +75,7 @@
   "dependencies": {
     "@lazy-assert/check-basic": "^1.0.15",
     "@types/type-detect": "^4.0.3",
-    "ts-type": "^3.0.27",
+    "ts-type": "^3.0.28",
     "type-detect": "^4.1.0"
   }
 }

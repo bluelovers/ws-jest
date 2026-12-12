@@ -85,7 +85,7 @@
   },
   "dependencies": {
     "@types/node": ">=26",
-    "ts-type": "^3.0.27"
+    "ts-type": "^3.0.28"
   },
   "devDependencies": {
     "node-test-maybe": "^1.0.8"

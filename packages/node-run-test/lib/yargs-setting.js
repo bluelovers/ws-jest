@@ -70,6 +70,7 @@ function setupToYargs(yargs) {
         alias: [
             'u',
             'updateSnapshot',
+            'update-snapshot',
         ],
         describe: 'Update test snapshots',
     })
@@ -87,6 +88,10 @@ function setupToYargs(yargs) {
         .option('test-reporter', {
         string: true,
         array: true,
+        alias: [
+            'reporters',
+            'reporter',
+        ],
         describe: 'Test reporter; can be specified multiple times',
     })
         .option('file', {

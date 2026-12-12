@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveMode = resolveMode;
+exports.resolveTestPattern = resolveTestPattern;
 exports.resolveTestReporter = resolveTestReporter;
 const tslib_1 = require("tslib");
 // @ts-ignore
@@ -12,8 +13,11 @@ const yargs_setting_1 = require("./yargs-setting");
  * 可用性由 isCI、標準輸入 TTY 與 NRT_DISABLE_INTERACTIVE 判定，
  * 非互動環境不詢問以免阻塞 CI；未取得結果時回傳 undefined，
  * 預設值由 resolveRunOptions 套用
+ *
+ * @param parsed - yargs 解析結果；mode 顯式值與 interactive 可用性皆取自於此
  */
-async function resolveMode(explicitMode) {
+async function resolveMode(parsed) {
+    const explicitMode = parsed.mode;
     /**
      * yargs 的 `choices` 已於解析期攔截非法值，
      * 此處僅負責區分「未指定」並收窄為 enum 型別
@@ -21,7 +25,7 @@ async function resolveMode(explicitMode) {
     if (explicitMode === yargs_setting_1.EnumRunMode.node || explicitMode === yargs_setting_1.EnumRunMode.tsx) {
         return explicitMode;
     }
-    if ((0, env_1.isNrtInteractiveAvailable)()) {
+    if ((0, env_1.isNrtInteractiveAvailable)(parsed)) {
         const selectedMode = await p.select({
             message: 'Select execution mode',
             options: [
@@ -73,6 +77,66 @@ const REPORTER_SELECT_OPTIONS = [
         hint: 'Maybe-aware reporter; requires node-test-maybe to be installed',
     },
 ];
+/** pattern 選單選項 (Pattern Select Option)：首項 none 不選取任何 glob 以保持 node 預設，其餘為成組 glob */
+const PATTERN_SELECT_OPTIONS = [
+    {
+        label: 'none',
+        value: [],
+        hint: 'Keep node default patterns',
+    },
+    {
+        label: '**/*.node-spec.ts **/*.node-test.ts',
+        value: [
+            '**/*.node-spec.ts',
+            '**/*.node-test.ts',
+        ],
+    },
+    {
+        label: '**/*.spec.ts **/*.test.ts',
+        value: [
+            '**/*.spec.ts',
+            '**/*.test.ts',
+        ],
+    },
+    {
+        label: '**/*.node-spec.js **/*.node-test.js',
+        value: [
+            '**/*.node-spec.js',
+            '**/*.node-test.js',
+        ],
+    },
+    {
+        label: '**/*.spec.js **/*.test.js',
+        value: [
+            '**/*.spec.js',
+            '**/*.test.js',
+        ],
+    },
+];
+/**
+ * 決定測試 pattern (Test Pattern)：interactive 可用時以多選清單詢問，
+ * 是否已提供 pattern 由呼叫端判定；非互動環境不詢問以免阻塞 CI
+ *
+ * @param parsed - yargs 解析結果；interactive 選項參與可用性判定
+ * @returns 選取的 glob 清單；取消、僅選 none 或非互動環境時為空陣列，維持 node 預設
+ */
+async function resolveTestPattern(parsed) {
+    if (!(0, env_1.isNrtInteractiveAvailable)(parsed)) {
+        return [];
+    }
+    const selected = await p.multiselect({
+        message: 'Select test patterns',
+        options: [...PATTERN_SELECT_OPTIONS],
+    });
+    /**
+     * 取消（Ctrl+C）回傳空陣列；none 的 value 為空陣列，
+     * 與取消同樣沿用 node 預設
+     */
+    if (p.isCancel(selected)) {
+        return [];
+    }
+    return selected.flat();
+}
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，
  * 互動式終端 (TTY) 且未設定時以多選清單詢問，非互動環境維持未設定以免阻塞 CI
@@ -89,10 +153,10 @@ async function resolveTestReporter(parsed) {
         return current;
     }
     /**
-     * 非互動環境（CI、非 TTY 或 NRT_DISABLE_INTERACTIVE 停用）無人可回應選單，
-     * 維持未設定以免行程阻塞
+     * 非互動環境（CI、非 TTY、NRT_DISABLE_INTERACTIVE 停用或 --no-interactive）
+     * 無人可回應選單，維持未設定以免行程阻塞
      */
-    if ((0, env_1.isNrtInteractiveAvailable)()) {
+    if ((0, env_1.isNrtInteractiveAvailable)(parsed)) {
         const selected = await p.multiselect({
             message: 'Select test reporters',
             options: [...REPORTER_SELECT_OPTIONS],

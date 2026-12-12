@@ -4,8 +4,18 @@ import { EnumRunMode, IRunParsedYargs } from './yargs-setting';
  * 可用性由 isCI、標準輸入 TTY 與 NRT_DISABLE_INTERACTIVE 判定，
  * 非互動環境不詢問以免阻塞 CI；未取得結果時回傳 undefined，
  * 預設值由 resolveRunOptions 套用
+ *
+ * @param parsed - yargs 解析結果；mode 顯式值與 interactive 可用性皆取自於此
  */
-export declare function resolveMode(explicitMode?: string): Promise<EnumRunMode | undefined>;
+export declare function resolveMode(parsed: IRunParsedYargs): Promise<EnumRunMode | undefined>;
+/**
+ * 決定測試 pattern (Test Pattern)：interactive 可用時以多選清單詢問，
+ * 是否已提供 pattern 由呼叫端判定；非互動環境不詢問以免阻塞 CI
+ *
+ * @param parsed - yargs 解析結果；interactive 選項參與可用性判定
+ * @returns 選取的 glob 清單；取消、僅選 none 或非互動環境時為空陣列，維持 node 預設
+ */
+export declare function resolveTestPattern(parsed?: IRunParsedYargs): Promise<string[]>;
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，
  * 互動式終端 (TTY) 且未設定時以多選清單詢問，非互動環境維持未設定以免阻塞 CI

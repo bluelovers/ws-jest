@@ -2,7 +2,9 @@
 import { describe, test, type TestContext } from 'node:test';
 
 import { hasPattern, rewriteTestArgs } from '../lib/rewrite-test-args';
-import { parseCliArgs } from '../lib/yargs-setting';
+import { parseCliArgs, type IRunParsedYargs } from '../lib/yargs-setting';
+
+import { assertCliSnapshot } from './helpers/assert-cli-snapshot';
 
 /** 以 CLI 原始輸入取得最終轉發序列 (Forwarded Argv) */
 function _runCli(argv: readonly string[]): string[]
@@ -116,9 +118,6 @@ describe('rewriteTestArgs', () =>
 				'--test-reporter=spec',
 			]);
 
-			/** 核心契約：`--test` 必為序列首 token */
-			t.assert.strictEqual(actual[0], '--test');
-
 			t.assert.snapshot(actual);
 		});
 
@@ -134,29 +133,37 @@ describe('rewriteTestArgs', () =>
 				'foo.test.ts',
 			]);
 
-			/** 核心契約：`--test` 必為序列首 token */
-			t.assert.strictEqual(actual[0], '--test');
-
 			t.assert.snapshot(actual);
 		});
 
-		test('--test-reporter 有輸入但沒有值', (t: TestContext) =>
+		/**
+		 * 無值輸入案例 (No-Value Case)：CLI 輸入字串與 yargs 選項名拼寫不一致
+		 * （如 `--env-var` 對 `envVar`），故逐一宣告兩者
+		 */
+		const NO_VALUE_OPTIONS: readonly { flag: string; option: keyof IRunParsedYargs }[] = [
+			{ flag: '--test-reporter', option: 'test-reporter' },
+			{ flag: '--file', option: 'file' },
+			{ flag: '--env-var', option: 'envVar' },
+			{ flag: '--encoding', option: 'encoding' },
+			{ flag: '--strip-ansi', option: 'stripAnsi' },
+		];
+
+		for (const { flag, option } of NO_VALUE_OPTIONS)
 		{
-			const parsed = parseCliArgs(['--test-reporter']);
-			const actual = rewriteTestArgs(parsed);
+			test(`${flag} 有輸入但沒有值`, (t: TestContext) =>
+			{
+				const parsed = parseCliArgs([flag]);
+				const actual = rewriteTestArgs(parsed);
 
-			/** 核心契約：`--test` 必為序列首 token */
-			t.assert.strictEqual(actual[0], '--test');
-
-			t.assert.snapshot({
-				keys: Object.keys(parsed),
-				key_exists: 'test-reporter' in parsed,
-				/** yargs 對「有選項但沒有值」的解析結果 */
-				parsed: parsed['test-reporter'],
-				/** 實際轉發給 runner 的序列 */
-				argv: actual,
+				assertCliSnapshot(t, {
+					argv: actual,
+					parseState: {
+						parsed,
+						option,
+					},
+				});
 			});
-		});
+		}
 	});
 });
 

@@ -1,3 +1,65 @@
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > --encoding 有輸入但沒有值 1`] = `
+{
+  "keys": [
+    "_",
+    "encoding",
+    "$0"
+  ],
+  "key_exists": true,
+  "parsed": "",
+  "argv": [
+    "--test"
+  ]
+}
+`;
+
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > --env-var 有輸入但沒有值 1`] = `
+{
+  "keys": [
+    "_",
+    "env-var",
+    "envVar",
+    "$0"
+  ],
+  "key_exists": true,
+  "parsed": [],
+  "argv": [
+    "--test"
+  ]
+}
+`;
+
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > --file 有輸入但沒有值 1`] = `
+{
+  "keys": [
+    "_",
+    "file",
+    "$0"
+  ],
+  "key_exists": true,
+  "parsed": [],
+  "argv": [
+    "--test"
+  ]
+}
+`;
+
+exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > --strip-ansi 有輸入但沒有值 1`] = `
+{
+  "keys": [
+    "_",
+    "strip-ansi",
+    "stripAnsi",
+    "$0"
+  ],
+  "key_exists": true,
+  "parsed": true,
+  "argv": [
+    "--test"
+  ]
+}
+`;
+
 exports[`rewriteTestArgs > 命令列快照 (Command Snapshot) > --test-reporter 有輸入但沒有值 1`] = `
 {
   "keys": [

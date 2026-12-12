@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.5](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.4...node-run-test@1.0.5) (2026-12-12)
+
+
+
+### ✨　Features
+
+* **node-run-test:** 為 yargs 設定新增參數別名 ([83d47b0](https://github.com/bluelovers/ws-jest/commit/83d47b0ff8391cb34f2f6fbe8ff7dc56baa40cc3))
+* **node-run-test:** 新增互動式測試模式選擇功能 ([c5d5793](https://github.com/bluelovers/ws-jest/commit/c5d5793a6497a0685b2458e707b13554b2c4ac89))
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 優化互動模式判定邏輯與參數傳遞架構 ([2171341](https://github.com/bluelovers/ws-jest/commit/2171341773dad8e6a33f86c340e917a0cddf9ee0))
+
+
 ## [1.0.4](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.3...node-run-test@1.0.4) (2026-12-12)
 
 

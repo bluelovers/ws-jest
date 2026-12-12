@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.6](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.5...node-run-test@1.0.6) (2026-12-12)
+
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 優化測試報告器 (reporter) 的判定與解析邏輯 ([07a0661](https://github.com/bluelovers/ws-jest/commit/07a0661ed0d584c68f18e4cee7eb2b503cfeb67f))
+
+
+### 🚨　Tests
+
+* **node-run-test:** 新增 CLI 快照斷言工具並擴充參數解析測試 ([bf95d5a](https://github.com/bluelovers/ws-jest/commit/bf95d5a14fe66d0f64ef3c186c24ad6b13b93dfb))
+
+
+### 🛠　Build System
+
+* update build ([125f08d](https://github.com/bluelovers/ws-jest/commit/125f08d5647b4f14a7b026a598af515a9ba47533))
+
+
 ## [1.0.5](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.4...node-run-test@1.0.5) (2026-12-12)
 
 

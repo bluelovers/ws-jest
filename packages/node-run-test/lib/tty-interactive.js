@@ -3,13 +3,15 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveMode = resolveMode;
 exports.resolveTestReporter = resolveTestReporter;
 const tslib_1 = require("tslib");
-const node_process_1 = tslib_1.__importDefault(require("node:process"));
 // @ts-ignore
 const p = tslib_1.__importStar(require("@clack/prompts"));
+const env_1 = require("./types/env");
 const yargs_setting_1 = require("./yargs-setting");
 /**
- * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於互動式終端 (TTY) 詢問，
- * 非互動環境直接採預設值以免阻塞 CI
+ * 決定執行模式 (Execution Mode)：顯式選項優先，缺省時於可用的互動環境詢問，
+ * 可用性由 isCI、標準輸入 TTY 與 NRT_DISABLE_INTERACTIVE 判定，
+ * 非互動環境不詢問以免阻塞 CI；未取得結果時回傳 undefined，
+ * 預設值由 resolveRunOptions 套用
  */
 async function resolveMode(explicitMode) {
     /**
@@ -19,7 +21,7 @@ async function resolveMode(explicitMode) {
     if (explicitMode === yargs_setting_1.EnumRunMode.node || explicitMode === yargs_setting_1.EnumRunMode.tsx) {
         return explicitMode;
     }
-    if (node_process_1.default.stdin.isTTY) {
+    if ((0, env_1.isNrtInteractiveAvailable)()) {
         const selectedMode = await p.select({
             message: 'Select execution mode',
             options: [
@@ -31,7 +33,7 @@ async function resolveMode(explicitMode) {
             return selectedMode;
         }
     }
-    return yargs_setting_1.EnumRunMode.node;
+    return undefined;
 }
 /** 可選測試報告器 (Test Reporter)：首項 none 不輸出旗標以沿用 node 預設，其餘為 node 內建名稱與自訂 reporter 模組 */
 const REPORTER_SELECT_OPTIONS = [
@@ -87,9 +89,10 @@ async function resolveTestReporter(parsed) {
         return current;
     }
     /**
-     * 非互動環境（CI 等）無人可回應選單，維持未設定以免行程阻塞
+     * 非互動環境（CI、非 TTY 或 NRT_DISABLE_INTERACTIVE 停用）無人可回應選單，
+     * 維持未設定以免行程阻塞
      */
-    if (node_process_1.default.stdin.isTTY) {
+    if ((0, env_1.isNrtInteractiveAvailable)()) {
         const selected = await p.multiselect({
             message: 'Select test reporters',
             options: [...REPORTER_SELECT_OPTIONS],

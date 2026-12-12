@@ -62,7 +62,7 @@
     "build:tsdx": "ynpx @bluelovers/tsdx build --target node --name index",
     "ci:install": "echo ci:install",
     "ci:build": "echo ci:build",
-    "preversion": "echo preversion && pnpm run test",
+    "preversion": "echo preversion && pnpm run test && node --run tsc:default",
     "version": "node --run prepublishOnly:lerna",
     "prepublishOnly:lerna": "echo prepublishOnly:lerna",
     "bin:self": "node ./bin/node-run-test.js",

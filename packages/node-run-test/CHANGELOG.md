@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.7](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.6...node-run-test@1.0.7) (2026-12-12)
+
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 優化測試報告器判定邏輯並新增詢問狀態檢查 ([caadb04](https://github.com/bluelovers/ws-jest/commit/caadb04545cf8d58ef336620f19c17a374b0fe39))
+
+
 ## [1.0.6](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.5...node-run-test@1.0.6) (2026-12-12)
 
 

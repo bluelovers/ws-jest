@@ -29,12 +29,11 @@ async function run(rawArgs) {
         }
     }
     /**
-     * 互動模式下未指定 reporter 時以清單詢問，
+     * 測試報告器由 resolveTestReporter 自行決定：已設定則沿用，
+     * `--test-reporter` 有輸入但沒有值或指定 `--interactive` 且可互動時以清單詢問，
      * 選擇結果寫回 resolved 供 rewriteTestArgs 轉發
      */
-    if (resolved.interactive) {
-        resolved['test-reporter'] = await (0, tty_interactive_1.resolveTestReporter)(resolved);
-    }
+    resolved['test-reporter'] = await (0, tty_interactive_1.resolveTestReporter)(resolved);
     return (0, spawn_test_runner_1.spawnTestRunner)(resolved.mode, (0, rewrite_test_args_1.rewriteTestArgs)(resolved), { ...resolved, env });
 }
 //# sourceMappingURL=index.js.map

@@ -189,7 +189,7 @@ function fixJestConfig(jestConfig) {
 }
 
 var name = "@bluelovers/jest-config";
-var version = "1.1.23";
+var version = "1.1.24";
 
 /**
  * 建立無邊框表格實例

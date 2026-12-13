@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.12](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/jest-global-types-extra@1.0.11...@lazy-assert/jest-global-types-extra@1.0.12) (2026-12-13)
+
+
+
+### 🛠　Build System
+
+* **deps:** 升級 ts-type 與 @bluelovers/jest-config 依賴版本 ([ee89a25](https://github.com/bluelovers/ws-jest/commit/ee89a2592690763d25d24baed2184f95ad8467a3))
+
+
 ## [1.0.11](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/jest-global-types-extra@1.0.10...@lazy-assert/jest-global-types-extra@1.0.11) (2026-12-12)
 
 

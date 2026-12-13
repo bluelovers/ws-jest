@@ -1,6 +1,6 @@
 {
   "name": "jest-num-close-with",
-  "version": "1.0.23",
+  "version": "1.0.24",
   "description": "Check if actual number is within expected number ± delta / 檢查實際數值是否在預期數值的 ± delta 範圍內",
   "keywords": [
     "jest",
@@ -78,10 +78,10 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-assert/jest-global-types-extra": "^1.0.11",
-    "@lazy-assert/jest-util": "^1.0.11",
+    "@lazy-assert/jest-global-types-extra": "^1.0.12",
+    "@lazy-assert/jest-util": "^1.0.12",
     "expect-print-close-to": "^1.0.14",
-    "jest-install-matcher-extends": "^1.0.21",
+    "jest-install-matcher-extends": "^1.0.22",
     "num-in-delta": "^2.0.1"
   }
 }

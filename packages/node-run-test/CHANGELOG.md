@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.8](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.7...node-run-test@1.0.8) (2026-12-13)
+
+
+
+### ✨　Features
+
+* **env:** 新增 NRT 環境變數型別定義與相關測試 ([6853533](https://github.com/bluelovers/ws-jest/commit/68535331482335cad46c3941e93fe962e6d372c4))
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 優化選項解析判定邏輯並擴充環境變數型別 ([b0cd0e3](https://github.com/bluelovers/ws-jest/commit/b0cd0e3686a992821894144178b9ac709aaa288b))
+
+
 ## [1.0.7](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.6...node-run-test@1.0.7) (2026-12-12)
 
 

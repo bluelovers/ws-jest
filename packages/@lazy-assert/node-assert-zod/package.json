@@ -1,6 +1,6 @@
 {
   "name": "@lazy-assert/node-assert-zod",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Zod schema assertions (matchSchema / partialMatchSchema) for the Node.js native test runner (node:test)",
   "keywords": [
     "zod",

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.3](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-assert-zod@1.0.2...@lazy-assert/node-assert-zod@1.0.3) (2026-12-13)
+
+
+
+### 🛠　Build System
+
+* **deps:** 升級 ts-type 與 @bluelovers/jest-config 依賴版本 ([ee89a25](https://github.com/bluelovers/ws-jest/commit/ee89a2592690763d25d24baed2184f95ad8467a3))
+
+
 ## [1.0.2](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-assert-zod@1.0.1...@lazy-assert/node-assert-zod@1.0.2) (2026-12-12)
 
 

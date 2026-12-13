@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.9](https://github.com/bluelovers/ws-jest/compare/node-test-maybe@1.0.8...node-test-maybe@1.0.9) (2026-12-13)
+
+
+
+### 🛠　Build System
+
+* **deps:** 升級 ts-type 與 @bluelovers/jest-config 依賴版本 ([ee89a25](https://github.com/bluelovers/ws-jest/commit/ee89a2592690763d25d24baed2184f95ad8467a3))
+
+
 ## [1.0.8](https://github.com/bluelovers/ws-jest/compare/node-test-maybe@1.0.7...node-test-maybe@1.0.8) (2026-12-12)
 
 

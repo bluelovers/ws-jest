@@ -133,3 +133,43 @@ export function parseCliArgs(args: readonly string[]): IRunParsedYargs
 			.version(false),
 	).parseSync();
 }
+
+/**
+ * 判定選項是否有輸入但沒有值 (Option Input Without Value)：僅適用非 boolean 選項，
+ * boolean 以旗標形式輸入、輸入本身即是值故不納入判定；
+ * 陣列型的空陣列與字串型的空字串為「沒有值」，
+ * 鍵不存在代表使用者沒輸入，回傳 false
+ *
+ * @param parsed - yargs 解析結果；缺省時無從判定，回傳 false
+ * @param option - 要判定的選項名 (Option Name)
+ */
+export function hasOptionInputWithoutValue(
+	parsed: IRunParsedYargs | undefined,
+	option: keyof IRunParsedYargs,
+): boolean
+{
+	/**
+	 * 沒輸入的選項其鍵不會出現於解析結果
+	 */
+	if (parsed === undefined || !(option in parsed))
+	{
+		return false;
+	}
+
+	const value = parsed[option];
+
+	if (typeof value === 'boolean')
+	{
+		return false;
+	}
+
+	/**
+	 * 陣列型以長度判定、其餘（字串型）以空字串判定是否為空值
+	 */
+	if (Array.isArray(value))
+	{
+		return value.length === 0;
+	}
+
+	return value === '';
+}

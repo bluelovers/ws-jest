@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.10](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.9...node-run-test@1.0.10) (2026-12-14)
+
+
+
+### 🛠　Build System
+
+* **node-run-test:** 更新 bin 指令別名配置 ([5823224](https://github.com/bluelovers/ws-jest/commit/5823224848c1cbdda04f3b5d156b7e9f13678712))
+
+
 ## [1.0.9](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.8...node-run-test@1.0.9) (2026-12-14)
 
 

@@ -215,3 +215,8 @@ openspec/
 .codenomad
 .logs
 .agentbridge
+
+!/docs
+!/docs/**
+!/docs/*.md
+!/docs/**/*.md

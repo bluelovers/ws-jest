@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.9](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.8...@lazy-assert/node-snapshot-serializers@1.0.9) (2026-12-14)
+
+
+
+### 📚　Documentation
+
+* **@lazy-assert/node-snapshot-serializers:** 新增實際應用案例文件 ([7513a9f](https://github.com/bluelovers/ws-jest/commit/7513a9f718acde7d7122d679541594041864cbab))
+
+
 ## [1.0.8](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.7...@lazy-assert/node-snapshot-serializers@1.0.8) (2026-12-13)
 
 

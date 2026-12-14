@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.9](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.8...node-run-test@1.0.9) (2026-12-14)
+
+
+
+### 📦　Code Refactoring
+
+* **node-run-test:** 簡化選項值判定邏輯並新增工具函式 ([8f3a4b0](https://github.com/bluelovers/ws-jest/commit/8f3a4b03e327e9ba6f6ca2cf914fa57ac07ee16a))
+
+
 ## [1.0.8](https://github.com/bluelovers/ws-jest/compare/node-run-test@1.0.7...node-run-test@1.0.8) (2026-12-13)
 
 

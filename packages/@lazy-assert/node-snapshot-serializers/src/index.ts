@@ -4,7 +4,7 @@ import type { ITSRequiredWith, ITSValueOrArrayMaybeReadonly } from 'ts-type';
 import { InspectOptions } from 'util';
 import { _handleHookFn, ISerializeHookFn } from './hook';
 
-export * from './regexp';
+export * from './value/regexp';
 export * from './hook';
 
 /**

@@ -1,4 +1,4 @@
-import type { ISerializeHookFn } from './hook';
+import type { ISerializeHookFn } from '../hook';
 
 /**
  * 將 RegExp 轉為字面表示 (Literal Notation)，例如 `/node:test/gi`

@@ -18,9 +18,8 @@ export declare function resolveMode(parsed: IRunParsedYargs): Promise<EnumRunMod
 export declare function resolveTestPattern(parsed?: IRunParsedYargs): Promise<string[]>;
 /**
  * 判斷是否已請求詢問測試報告器 (Reporter Prompt Requested)：
- * `--interactive` 明確指定時依其決定；否則 `--test-reporter` 有輸入但沒有值時為 true。
- * 未輸入的選項其鍵不會出現於 yargs 解析結果，據此區分「有輸入但沒有值」與「沒輸入」，
- * 沒輸入且未指定互動模式時為 false，維持 node 預設輸出
+ * `--interactive` 明確指定時依其決定；否則 `--test-reporter` 有輸入但沒有值時為 true，
+ * 沒輸入時為 false，維持 node 預設輸出
  *
  * @param parsed - yargs 解析結果 (Parsed Argv)
  */

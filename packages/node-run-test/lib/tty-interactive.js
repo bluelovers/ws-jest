@@ -140,20 +140,16 @@ async function resolveTestPattern(parsed) {
 }
 /**
  * 判斷是否已請求詢問測試報告器 (Reporter Prompt Requested)：
- * `--interactive` 明確指定時依其決定；否則 `--test-reporter` 有輸入但沒有值時為 true。
- * 未輸入的選項其鍵不會出現於 yargs 解析結果，據此區分「有輸入但沒有值」與「沒輸入」，
- * 沒輸入且未指定互動模式時為 false，維持 node 預設輸出
+ * `--interactive` 明確指定時依其決定；否則 `--test-reporter` 有輸入但沒有值時為 true，
+ * 沒輸入時為 false，維持 node 預設輸出
  *
  * @param parsed - yargs 解析結果 (Parsed Argv)
  */
 function isTestReporterPromptRequested(parsed) {
-    var _a;
     if ((parsed === null || parsed === void 0 ? void 0 : parsed.interactive) !== undefined) {
         return parsed.interactive;
     }
-    return parsed !== undefined
-        && 'test-reporter' in parsed
-        && !((_a = parsed['test-reporter']) === null || _a === void 0 ? void 0 : _a.length);
+    return (0, yargs_setting_1.hasOptionInputWithoutValue)(parsed, 'test-reporter');
 }
 /**
  * 決定轉發用測試報告器 (Test Reporter)：已設定時直接沿用，

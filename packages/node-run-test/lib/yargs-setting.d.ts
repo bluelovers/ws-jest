@@ -43,4 +43,14 @@ export declare function setupToYargs<const T>(yargs: Argv<T>): IYargsSync<yargs.
  * 供 rewriteTestArgs 組裝轉發序列
  */
 export declare function parseCliArgs(args: readonly string[]): IRunParsedYargs;
+/**
+ * 判定選項是否有輸入但沒有值 (Option Input Without Value)：僅適用非 boolean 選項，
+ * boolean 以旗標形式輸入、輸入本身即是值故不納入判定；
+ * 陣列型的空陣列與字串型的空字串為「沒有值」，
+ * 鍵不存在代表使用者沒輸入，回傳 false
+ *
+ * @param parsed - yargs 解析結果；缺省時無從判定，回傳 false
+ * @param option - 要判定的選項名 (Option Name)
+ */
+export declare function hasOptionInputWithoutValue(parsed: IRunParsedYargs | undefined, option: keyof IRunParsedYargs): boolean;
 export {};

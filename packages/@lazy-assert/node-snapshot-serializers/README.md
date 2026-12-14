@@ -23,6 +23,57 @@ pnpm add @lazy-assert/node-snapshot-serializers
 npm install @lazy-assert/node-snapshot-serializers
 ```
 
+## Real-world Case
+
+實際應用案例：`ws-node-novel` 專案的 `txt-split` 測試，以一次 `hooks` 鏈同時解決 RegExp 退化、路徑隨環境異動與快照體積爆炸三個問題——
+
+- **路徑正規化 (Path Normalization)**：絕對路徑轉為 `<workspaces-root>` 佔位，快照跨機器可重現
+- **內容遮罩 (Content Redaction)**：以 `<content>` / `<txt>` 佔位取代章節全文與輸入檔內容，控制快照 diff 體積
+- **逐節點改寫 (Per-node Rewrite)**：內建 `_regexpSerializeHook` 與自訂 hook 依序攔截巢狀節點，RegExp 轉為 `/source/flags` 字面字串
+
+代碼邏輯雛形：一次 `hooks` 陣列依序攔截不同節點——RegExp 節點由內建 hook 轉字面字串，自訂 hook 再依 `'file' in value` / `'data' in value` 分別改寫 `options` 與 `data` 節點：
+
+```ts
+t.assert.snapshot(output, createSnapshotStringify({
+	hooks: [
+		_regexpSerializeHook,
+		(value: unknown) =>
+		{
+			if (!value || typeof value !== 'object') return;
+
+			if ('file' in value)
+			{
+				// 絕對路徑正規化為 <workspaces-root>，輸入全文置為 <txt>
+				return { newValue: options };
+			}
+			else if ('data' in value)
+			{
+				// 所有章節全文置為 <content> 佔位
+				return { newValue: value };
+			}
+		},
+	],
+}));
+```
+
+對應的快照結果雛形：路徑、RegExp 與全文分別成為可讀且環境無關的佔位：
+
+```js
+{
+  "options": {
+    "file": "<workspaces-root>/packages/txt-split/test/res/八男1-151.txt",
+    "chapter": { "r": "/^\\s*(?:ˋ)?(第\\d+[䛡話话](?!完)|...)/gimu" },
+    "txt": "<txt>"
+  },
+  "data": {
+    "00000_unknow": { "00010_第一話　【突然醒來……。】": "<content>" }
+  },
+  "ls": ["00000_unknow/00010_第一話　【突然醒來……。】.txt"]
+}
+```
+
+案例程式碼與完整快照對照 → [docs/real-world-case-txt-split.md](./docs/real-world-case-txt-split.md)
+
 ## Usage
 
 ### Basic Usage

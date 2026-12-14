@@ -30,9 +30,9 @@
   "type": "commonjs",
   "main": "index.js",
   "bin": {
+    "node-run-test": "./bin/node-run-test.js",
     "nrt": "./bin/node-run-test.js",
-    "ntest": "./bin/node-run-test.js",
-    "node-run-test": "./bin/node-run-test.js"
+    "ntest": "./bin/node-run-test.js"
   },
   "scripts": {
     "coverage": "pnpm run test --coverage",

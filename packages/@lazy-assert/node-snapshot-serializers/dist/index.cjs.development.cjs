@@ -126,6 +126,133 @@ const _regexpSerializeHook = value => {
 };
 
 /**
+ * 將 Uint8Array（含 `Buffer` 子類）轉為以空格分隔的十六進位 (Hex) 美化輸出
+ *
+ * 位元組固定以兩位小寫 hex 表示；依 `lineBreak` 每行切分，
+ * `index` 啟用時行首附加該行起始的位元組偏移量。
+ * 預設以字串陣列輸出（每行一個元素），指定 `array: false` 才改為換行分隔的單一字串
+ *
+ * @param value - 目標位元組序列
+ * @param options - 分行、index 與輸出形狀選項，可省略
+ * @returns 預設回傳每行一個元素的字串陣列（空序列為空陣列）；
+ * `array: false` 時回傳以換行分隔的 hex 字串（空序列為空字串）
+ *
+ * @example
+ * _uint8ArrayStringify(Uint8Array.from([0x01, 0xab, 0xff]))
+ * // ['01 ab ff']
+ *
+ * @example
+ * _uint8ArrayStringify(Uint8Array.from([0x01, 0xab]), { index: true, array: false })
+ * // '00: 01 ab'
+ */
+
+function _uint8ArrayStringify(value, options) {
+  const {
+    lineBreak = 16,
+    index = false,
+    array = true
+  } = options !== null && options !== void 0 ? options : {};
+  const lines = [];
+  for (let offset = 0; offset < value.length; offset += lineBreak) {
+    const hex = Array.from(value.subarray(offset, offset + lineBreak), byte => byte.toString(16).padStart(2, '0')).join(' ');
+    lines.push(index ? `${offset.toString(16).padStart(2, '0')}: ${hex}` : hex);
+  }
+  return array ? lines : lines.join('\n');
+}
+/**
+ * 建立 serializers 形式的 Uint8Array 支援
+ *
+ * 依 `node:test` 的 serializer pipeline 契約，serializer 只會收到最外層的值；
+ * 命中 Uint8Array 時轉為美化輸出，其餘值原樣放行給下一個 serializer。
+ * 選項經建立時綁定，供需要自訂 `lineBreak` / `index` / `array` 的呼叫端使用
+ *
+ * @param options - 美化輸出選項，可省略
+ * @returns `(value: unknown) => unknown` 形式的 serializer
+ *
+ * @note 預設回傳字串陣列，由 pipeline 末尾的 `_stringify` 以 JSON 陣列收尾輸出；
+ * 綁定 `array: false` 才回傳換行分隔的單一字串
+ *
+ * @example
+ * t.assert.snapshot(buffer, {
+ * 	serializers: [_createUint8ArraySerializer({ index: true })],
+ * });
+ */
+function _createUint8ArraySerializer(options) {
+  return value => value instanceof Uint8Array ? _uint8ArrayStringify(value, options) : value;
+}
+/**
+ * 以預設選項（每行 16、不顯示 index、字串陣列輸出）建立的 Uint8Array serializer
+ *
+ * @example
+ * t.assert.snapshot(buffer, { serializers: [_uint8ArraySerializer] });
+ */
+const _uint8ArraySerializer = /*#__PURE__*/_createUint8ArraySerializer();
+/**
+ * 還原 hook 節點上的位元組來源 (Bytes Source)
+ *
+ * `JSON.stringify` 會先執行 `toJSON()` 再呼叫 replacer，
+ * `Buffer` 因此在進 hook 前已變成 `{ type: 'Buffer', data: [...] }`；
+ * 此處還原該形狀，使巢狀 `Buffer` 與 `Uint8Array` 走同一條美化路徑
+ *
+ * @param value - replacer 收到的節點值
+ * @returns 位元組序列；非 Uint8Array、亦非 Buffer 的 JSON 形狀時回傳 `undefined`
+ */
+function _uint8ArrayFromHookValue(value) {
+  if (value instanceof Uint8Array) {
+    return value;
+  }
+  if (typeof value === 'object' && value !== null) {
+    const candidate = value;
+    if (candidate.type === 'Buffer' && Array.isArray(candidate.data)) {
+      return Uint8Array.from(candidate.data);
+    }
+  }
+}
+/**
+ * 建立 hook 形式的 Uint8Array 支援：由 `_stringify` 的 replacer 逐節點 (Per-node) 攔截，
+ * 巢狀結構中的 `Uint8Array` 與 `Buffer` 同樣會被轉成美化輸出
+ *
+ * 命中時以 `{ newValue: 美化輸出, stop: true }` 回傳：
+ * 位元組序列是葉節點，轉成預設的字串陣列（或 `array: false` 的單一字串）後，
+ * 即由 `JSON.stringify` 直接輸出，不再往下走訪
+ *
+ * @param options - 美化輸出選項，可省略
+ * @returns 逐節點介入的 serialize hook
+ *
+ * @example 預設以字串陣列輸出，快照內每行各佔一行
+ * t.assert.snapshot(obj, createSnapshotStringify({
+ * 	hooks: _createUint8ArraySerializeHook({ lineBreak: 8 }),
+ * }));
+ * // "bytes": ["00 01 ... 07", "08 09 ... 0f"]
+ *
+ * @example 指定 `array: false` 改回換行分隔的單一字串
+ * t.assert.snapshot(obj, createSnapshotStringify({
+ * 	hooks: _createUint8ArraySerializeHook({ array: false }),
+ * }));
+ * // "bytes": "00 01 ... 0f\n10 11 ... 1f"
+ */
+function _createUint8ArraySerializeHook(options) {
+  return value => {
+    const bytes = _uint8ArrayFromHookValue(value);
+    if (bytes) {
+      return {
+        newValue: _uint8ArrayStringify(bytes, options),
+        stop: true
+      };
+    }
+  };
+}
+/**
+ * 以預設選項（每行 16、不顯示 index、字串陣列輸出）建立的 Uint8Array serialize hook
+ *
+ * @example
+ * t.assert.snapshot(obj, createSnapshotStringify({
+ * 	hooks: _uint8ArraySerializeHook,
+ * }));
+ */
+const _uint8ArraySerializeHook = /*#__PURE__*/_createUint8ArraySerializeHook();
+
+/**
  * 移除 `util.inspect` 輸出開頭的 `<ref *n>` 外部參照 (Outer Reference) 標記
  *
  * 該標記只會出現在循環結構的根物件，移除後可讓同一組結構的快照
@@ -427,6 +554,8 @@ function setGlobalSnapshotSerializersWithInspect(options) {
 exports._circularLabel = _circularLabel;
 exports._circularLabelWithIndex = _circularLabelWithIndex;
 exports._createSerializer = _createSerializer;
+exports._createUint8ArraySerializeHook = _createUint8ArraySerializeHook;
+exports._createUint8ArraySerializer = _createUint8ArraySerializer;
 exports._handleCircularReferences = _handleCircularReferences;
 exports._handleHookFn = _handleHookFn;
 exports._handleHookNewValue = _handleHookNewValue;
@@ -438,6 +567,9 @@ exports._nodeSnapshotInspectFnWrapper = _nodeSnapshotInspectFnWrapper;
 exports._regexpSerializeHook = _regexpSerializeHook;
 exports._regexpSerializer = _regexpSerializer;
 exports._regexpStringify = _regexpStringify;
+exports._uint8ArraySerializeHook = _uint8ArraySerializeHook;
+exports._uint8ArraySerializer = _uint8ArraySerializer;
+exports._uint8ArrayStringify = _uint8ArrayStringify;
 exports.assertSnapshot = assertSnapshot;
 exports.createSnapshotStringify = createSnapshotStringify;
 exports.default = createSnapshotStringify;

@@ -212,6 +212,9 @@ importers:
       '@types/node':
         specifier: '>=26'
         version: 26.6.6
+      array-chunk-split:
+        specifier: ^2.0.19
+        version: 2.0.19(ts-toolbelt@9.6.0)
       ts-type:
         specifier: ^3.0.28
         version: 3.0.28(ts-toolbelt@9.6.0)
@@ -1216,6 +1219,9 @@ packages:
 
   argparse@1.0.10:
     resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
+
+  array-chunk-split@2.0.19:
+    resolution: {integrity: sha512-7I/xE4kHkg64Ddg1yoQayt2C1beqP/Z0th8fRwHieCAsLyfpdExQYpMrSLSHt9LIw0/fMOyLVkqGGMsql+CSfg==}
 
   array-hyper-unique@2.1.10:
     resolution: {integrity: sha512-FDegHNf6erq/dy+SbWjd47FJxt96Zyh3AlVt77VbZyjVnVpgb9aVdLBV3VxrDQeEtgTRG8Q72qCM9ngl1X4XDQ==}
@@ -4304,6 +4310,12 @@ snapshots:
   argparse@1.0.10:
     dependencies:
       sprintf-js: 1.0.3
+
+  array-chunk-split@2.0.19(ts-toolbelt@9.6.0):
+    dependencies:
+      ts-type: 3.0.28(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   array-hyper-unique@2.1.10(ts-toolbelt@9.6.0):
     dependencies:

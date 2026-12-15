@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.11](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.10...@lazy-assert/node-snapshot-serializers@1.0.11) (2026-12-15)
+
+
+
+### ✨　Features
+
+* **@lazy-assert/node-snapshot-serializers:** 優化 Uint8Array 輸出格式支援陣列模式 ([5cfdfff](https://github.com/bluelovers/ws-jest/commit/5cfdfffa5d2eeac8f9dffdf9a07f4d49850108e0))
+* **@lazy-assert/node-snapshot-serializers:** 新增 Uint8Array 與 RegExp 的序列化支援 ([488d89c](https://github.com/bluelovers/ws-jest/commit/488d89ca2f7af3a85841ad3fe64ebe0d3292520c))
+
+
+### 📦　Code Refactoring
+
+* **@lazy-assert/node-snapshot-serializers:** 重構 RegExp 相關邏輯至獨立目錄 ([5757424](https://github.com/bluelovers/ws-jest/commit/57574248adec6494fed43ceeea867bbedc130aac))
+
+
+### 🚨　Tests
+
+* **serializers:** 新增實際應用場景測試案例並優化 preversion 流程 ([dd5203b](https://github.com/bluelovers/ws-jest/commit/dd5203be50b1ab3dc7817d386f31592ddfef8f1b))
+
+
+### 🛠　Build System
+
+* update build ([bcd921a](https://github.com/bluelovers/ws-jest/commit/bcd921a96e08d65a64fbc42cb5a2ec89e07995c3))
+
+
+### 🔖　Miscellaneous
+
+* . ([e0edfd0](https://github.com/bluelovers/ws-jest/commit/e0edfd030ddb6d938a6679b098e2eba191962bf9))
+
+
 ## [1.0.10](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.9...@lazy-assert/node-snapshot-serializers@1.0.10) (2026-12-14)
 
 

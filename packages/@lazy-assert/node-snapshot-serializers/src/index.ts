@@ -5,6 +5,7 @@ import { InspectOptions } from 'util';
 import { _handleHookFn, ISerializeHookFn } from './hook';
 
 export * from './value/regexp';
+export * from './value/uint8array';
 export * from './hook';
 
 /**

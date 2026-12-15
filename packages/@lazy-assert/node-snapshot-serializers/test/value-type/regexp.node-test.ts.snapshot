@@ -1,0 +1,20 @@
+exports[`value-type regexp > _regexpStringify outputs literal notation 1`] = `
+"/\\\\d+/u"
+`;
+
+exports[`value-type regexp > nested regexp with hook _regexpSerializeHook 1`] = `
+{
+  "pattern": "/node:test/gi",
+  "nested": {
+    "deep": "/\\\\d+/u"
+  }
+}
+`;
+
+exports[`value-type regexp > regexp with pipeline _regexpSerializer 1`] = `
+"/createSnapshotStringify/i"
+`;
+
+exports[`value-type regexp > regexp with serializers 1`] = `
+/node:test/gi
+`;

@@ -85,6 +85,7 @@
   },
   "dependencies": {
     "@types/node": ">=26",
+    "array-chunk-split": "^2.0.19",
     "ts-type": "^3.0.28"
   },
   "devDependencies": {

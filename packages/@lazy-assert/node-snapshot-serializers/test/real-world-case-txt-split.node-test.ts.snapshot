@@ -1,0 +1,89 @@
+exports[`real-world-case txt-split > full hook chain redacts paths and contents 1`] = `
+{
+  "options": {
+    "file": "<workspaces-root>/packages/txt-split/test/res/八男1-151.txt",
+    "dirname": "<workspaces-root>/packages/txt-split/test/res",
+    "outDir": "<workspaces-root>/packages/txt-split/test/res/out/八男1-151",
+    "indexPadLength": 5,
+    "chapter": {
+      "r": "/^\\\\s*(?:ˋ)?(第\\\\d+[䛡話话](?!完)|番外[〇零一二三四五六七八九十\\\\d]+)[ 　]*([^\\\\n]*)\\\\n+/gimu"
+    },
+    "ix": 182,
+    "txt": "<txt>",
+    "checksum": [
+      "de ad be ef"
+    ]
+  },
+  "data": {
+    "00000_unknow": {
+      "00010_第一話　【突然醒來……。】": "<content>",
+      "00020_第二話　【半醒中瞭解現在的自己】": "<content>"
+    }
+  },
+  "ls": [
+    "00000_unknow/00010_第一話　【突然醒來……。】.txt"
+  ]
+}
+`;
+
+exports[`real-world-case txt-split > value type hooks preserve regexp and buffer 1`] = `
+{
+  "options": {
+    "file": "C:/Users/ci/workspaces/ws-jest/packages/txt-split/test/res/八男1-151.txt",
+    "dirname": "C:/Users/ci/workspaces/ws-jest/packages/txt-split/test/res",
+    "outDir": "C:/Users/ci/workspaces/ws-jest/packages/txt-split/test/res/out/八男1-151",
+    "indexPadLength": 5,
+    "chapter": {
+      "r": "/^\\\\s*(?:ˋ)?(第\\\\d+[䛡話话](?!完)|番外[〇零一二三四五六七八九十\\\\d]+)[ 　]*([^\\\\n]*)\\\\n+/gimu"
+    },
+    "ix": 182,
+    "txt": "第一話　【突然醒來……。】\\n\\n　某天醒來……（輸入全文）",
+    "checksum": [
+      "de ad be ef"
+    ]
+  },
+  "data": {
+    "00000_unknow": {
+      "00010_第一話　【突然醒來……。】": "（章節全文）",
+      "00020_第二話　【半醒中瞭解現在的自己】": "（章節全文）"
+    }
+  },
+  "ls": [
+    "00000_unknow/00010_第一話　【突然醒來……。】.txt"
+  ]
+}
+`;
+
+exports[`real-world-case txt-split > without hooks degrades value types 1`] = `
+{
+  "options": {
+    "file": "C:/Users/ci/workspaces/ws-jest/packages/txt-split/test/res/八男1-151.txt",
+    "dirname": "C:/Users/ci/workspaces/ws-jest/packages/txt-split/test/res",
+    "outDir": "C:/Users/ci/workspaces/ws-jest/packages/txt-split/test/res/out/八男1-151",
+    "indexPadLength": 5,
+    "chapter": {
+      "r": {}
+    },
+    "ix": 182,
+    "txt": "第一話　【突然醒來……。】\\n\\n　某天醒來……（輸入全文）",
+    "checksum": {
+      "type": "Buffer",
+      "data": [
+        222,
+        173,
+        190,
+        239
+      ]
+    }
+  },
+  "data": {
+    "00000_unknow": {
+      "00010_第一話　【突然醒來……。】": "（章節全文）",
+      "00020_第二話　【半醒中瞭解現在的自己】": "（章節全文）"
+    }
+  },
+  "ls": [
+    "00000_unknow/00010_第一話　【突然醒來……。】.txt"
+  ]
+}
+`;

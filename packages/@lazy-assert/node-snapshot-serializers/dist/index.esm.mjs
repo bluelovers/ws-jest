@@ -3,21 +3,21 @@ function _handleHookNewValue(e, n) {
 }
 
 function _handleHookFn(e) {
-  return Array.isArray(e) ? (n, r) => {
-    let t;
+  return Array.isArray(e) ? (n, t) => {
+    let r;
     for (const i of e) {
-      const e = i(n, r);
-      if (e && (t = e, n = _handleHookNewValue(n, e), e.stop)) break;
+      const e = i(n, t);
+      if (e && (r = e, n = _handleHookNewValue(n, e), e.stop)) break;
     }
     return {
-      ...t,
+      ...r,
       value: n
     };
-  } : (n, r) => {
-    const t = e(n, r);
+  } : (n, t) => {
+    const r = e(n, t);
     return {
-      ...t,
-      value: _handleHookNewValue(n, t)
+      ...r,
+      value: _handleHookNewValue(n, r)
     };
   };
 }
@@ -38,10 +38,10 @@ const _regexpSerializeHook = e => {
 };
 
 function _uint8ArrayStringify(e, n) {
-  const {lineBreak: r = 16, index: t = !1, array: i = !0} = null != n ? n : {}, a = [];
-  for (let n = 0; n < e.length; n += r) {
-    const i = Array.from(e.subarray(n, n + r), e => e.toString(16).padStart(2, "0")).join(" ");
-    a.push(t ? `${n.toString(16).padStart(2, "0")}: ${i}` : i);
+  const {lineBreak: t = 16, index: r = !1, array: i = !0} = null != n ? n : {}, a = [];
+  for (let n = 0; n < e.length; n += t) {
+    const i = Array.from(e.subarray(n, n + t), e => e.toString(16).padStart(2, "0")).join(" ");
+    a.push(r ? `${n.toString(16).padStart(2, "0")}: ${i}` : i);
   }
   return i ? a : a.join("\n");
 }
@@ -54,15 +54,15 @@ const e = /*#__PURE__*/ _createUint8ArraySerializer();
 
 function _createUint8ArraySerializeHook(e) {
   return n => {
-    const r = function _uint8ArrayFromHookValue(e) {
+    const t = function _uint8ArrayFromHookValue(e) {
       if (e instanceof Uint8Array) return e;
       if ("object" == typeof e && null !== e) {
         const n = e;
         if ("Buffer" === n.type && Array.isArray(n.data)) return Uint8Array.from(n.data);
       }
     }(n);
-    if (r) return {
-      newValue: _uint8ArrayStringify(r, e),
+    if (t) return {
+      newValue: _uint8ArrayStringify(t, e),
       stop: !0
     };
   };
@@ -75,7 +75,7 @@ function _nodeInspectResultNoOuterRef(e) {
 }
 
 function _nodeSnapshotInspectFnWrapper(e, n) {
-  return n = _nodeInspectOptions(n), r => _nodeInspectResultNoOuterRef(e(r, n));
+  return n = _nodeInspectOptions(n), t => _nodeInspectResultNoOuterRef(e(t, n));
 }
 
 function _nodeInspectOptions(e) {
@@ -88,15 +88,38 @@ function _nodeInspectOptions(e) {
   };
 }
 
+function createSnapshotStringifyWithInspect(e) {
+  var n, t;
+  const r = _nodeSnapshotInspectFnWrapper(e.inspect, null == e ? void 0 : e.inspectOptions);
+  return {
+    serializers: [ ...null !== (n = null === (t = e.snapshotOptions) || void 0 === t ? void 0 : t.serializers) && void 0 !== n ? n : [], r ],
+    inspectFn: r,
+    _stringify: r
+  };
+}
+
+function setGlobalSnapshotSerializersWithInspect(e) {
+  const n = createSnapshotStringifyWithInspect(e);
+  return e.snapshot.setDefaultSnapshotSerializers(n.serializers), n;
+}
+
+function assertSnapshotWithInspect(e, n) {
+  const t = createSnapshotStringifyWithInspect(n);
+  return (r, i) => e.assert.snapshot(r, i ? createSnapshotStringifyWithInspect({
+    ...n,
+    ...i
+  }) : t);
+}
+
 function _isObjectNotNull(e) {
   return "object" == typeof e && null !== e;
 }
 
 function _handleCircularReferences(e, n) {
-  const {seenCtx: r} = n;
+  const {seenCtx: t} = n;
   if (_isObjectNotNull(e)) {
-    if (r.seenCache.has(e)) return n.fnLabel(r.seenCache.get(e));
-    r.seenCache.set(e, ++r.seenIndex), r.seenCount++;
+    if (t.seenCache.has(e)) return n.fnLabel(t.seenCache.get(e));
+    t.seenCache.set(e, ++t.seenIndex), t.seenCount++;
   }
   return e;
 }
@@ -112,32 +135,32 @@ function _circularLabel(e) {
 function _handleOptions(e) {
   var n;
   null != e || (e = {});
-  const r = null !== (n = e.fnLabel) && void 0 !== n ? n : e.circularReferenceWithIndex ? _circularLabelWithIndex : _circularLabel;
+  const t = null !== (n = e.fnLabel) && void 0 !== n ? n : e.circularReferenceWithIndex ? _circularLabelWithIndex : _circularLabel;
   return {
     ...e,
-    fnLabel: r
+    fnLabel: t
   };
 }
 
 function _createSerializer(e) {
-  const n = new WeakMap, r = {
+  const n = new WeakMap, t = {
     seenCache: n,
     seenIndex: 0,
     seenCount: 0
-  }, t = _handleOptions(e), i = t.fnLabel, a = t.hooks ? _handleHookFn(t.hooks) : void 0;
+  }, r = _handleOptions(e), i = r.fnLabel, a = r.hooks ? _handleHookFn(r.hooks) : void 0;
   return {
     seenCache: n,
-    seenIndex: () => r.seenIndex,
-    seenCount: () => r.seenCount,
+    seenIndex: () => t.seenIndex,
+    seenCount: () => t.seenCount,
     test: e => _isObjectNotNull(e),
     serialize: (e, n) => {
       if (a) {
-        const r = a(n, e);
-        r && (n = r.value);
+        const t = a(n, e);
+        t && (n = t.value);
       }
       return _handleCircularReferences(n, {
         fnLabel: i,
-        seenCtx: r
+        seenCtx: t
       });
     }
   };
@@ -146,8 +169,8 @@ function _createSerializer(e) {
 function createSnapshotStringify(e) {
   var n;
   const _stringify = n => {
-    const r = _createSerializer(e);
-    return JSON.stringify(n, r.serialize, 2);
+    const t = _createSerializer(e);
+    return JSON.stringify(n, t.serialize, 2);
   };
   return {
     serializers: [ ...null !== (n = null == e ? void 0 : e.serializers) && void 0 !== n ? n : [], _stringify ],
@@ -156,8 +179,8 @@ function createSnapshotStringify(e) {
 }
 
 function assertSnapshot(e, n) {
-  const r = createSnapshotStringify(n);
-  return (n, t) => e.assert.snapshot(n, t ? createSnapshotStringify(t) : r);
+  const t = createSnapshotStringify(n);
+  return (n, r) => e.assert.snapshot(n, r ? createSnapshotStringify(r) : t);
 }
 
 function setGlobalSnapshotSerializers(e) {
@@ -165,14 +188,5 @@ function setGlobalSnapshotSerializers(e) {
   return e.snapshot.setDefaultSnapshotSerializers(n.serializers), n;
 }
 
-function setGlobalSnapshotSerializersWithInspect(e) {
-  var n, r;
-  const t = _nodeSnapshotInspectFnWrapper(e.inspect, null == e ? void 0 : e.inspectOptions), i = [ ...null !== (n = null === (r = e.snapshotOptions) || void 0 === r ? void 0 : r.serializers) && void 0 !== n ? n : [], t ];
-  return e.snapshot.setDefaultSnapshotSerializers(i), {
-    serializers: i,
-    inspectFn: t
-  };
-}
-
-export { _circularLabel, _circularLabelWithIndex, _createSerializer, _createUint8ArraySerializeHook, _createUint8ArraySerializer, _handleCircularReferences, _handleHookFn, _handleHookNewValue, _handleOptions, _isObjectNotNull, _nodeInspectOptions, _nodeInspectResultNoOuterRef, _nodeSnapshotInspectFnWrapper, _regexpSerializeHook, _regexpSerializer, _regexpStringify, n as _uint8ArraySerializeHook, e as _uint8ArraySerializer, _uint8ArrayStringify, assertSnapshot, createSnapshotStringify, createSnapshotStringify as default, setGlobalSnapshotSerializers, setGlobalSnapshotSerializersWithInspect };
+export { _circularLabel, _circularLabelWithIndex, _createSerializer, _createUint8ArraySerializeHook, _createUint8ArraySerializer, _handleCircularReferences, _handleHookFn, _handleHookNewValue, _handleOptions, _isObjectNotNull, _nodeInspectOptions, _nodeInspectResultNoOuterRef, _nodeSnapshotInspectFnWrapper, _regexpSerializeHook, _regexpSerializer, _regexpStringify, n as _uint8ArraySerializeHook, e as _uint8ArraySerializer, _uint8ArrayStringify, assertSnapshot, assertSnapshotWithInspect, createSnapshotStringify, createSnapshotStringifyWithInspect, createSnapshotStringify as default, setGlobalSnapshotSerializers, setGlobalSnapshotSerializersWithInspect };
 //# sourceMappingURL=index.esm.mjs.map

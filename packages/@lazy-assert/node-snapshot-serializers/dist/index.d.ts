@@ -52,6 +52,83 @@ export declare function _handleHookNewValue(value: unknown, hooked: ISerializeHo
  */
 export declare function _handleHookFn(hooks: ITSValueOrArrayMaybeReadonly<ISerializeHookFn>): ISerializeHookFn<ITSPickExtra<ISerializeHookResult, "value">>;
 /**
+ * `node:test` 快照選項的擴充 (Snapshot Serializer Options)
+ *
+ * 在 `AssertSnapshotOptions` 之上增加循環引用 (Circular Reference) 的標籤策略，
+ * 與 `createSnapshotStringify()` 搭配使用
+ */
+export interface IAssertSnapshotOptions extends AssertSnapshotOptions {
+	/** 以 `[Circular *n]` 形式標記重複出現的物件；未啟用時固定輸出 `[Circular]` */
+	circularReferenceWithIndex?: boolean;
+	/** 自訂循環引用標籤的產生函式，有指定時優先於 `circularReferenceWithIndex` */
+	fnLabel?: ICircularReferencesLabelFn;
+	/**
+	 * 逐節點 (Per-node) 攔截的 serialize hook，可傳入單一函式或陣列（含 readonly）；
+	 * 相較 `serializers` 只收到最外層值，hooks 可處理巢狀結構中的節點，
+	 * 陣列由 `_handleHookFn()` 依序串接執行
+	 */
+	hooks?: ITSValueOrArrayMaybeReadonly<ISerializeHookFn>;
+}
+/**
+ * `createSnapshotStringify()` 的回傳值
+ *
+ * 可直接作為 `t.assert.snapshot(value, options)` 的第二參數；
+ * `_stringify` 則保留單獨呼叫、將任意值序列化為字串的入口
+ */
+export interface ICreateSnapshotResult extends AssertSnapshotOptions {
+	/** 與 `serializers` 陣列內建相同的序列化函式，供單獨呼叫、除錯輸出結果 */
+	_stringify: (obj: any) => string;
+}
+export interface ICreateSnapshotResultInspect extends ICreateSnapshotResult {
+	/** 包裝後的 inspect 函式，可直接作為 serializer 使用 */
+	inspectFn: (obj: any) => string;
+}
+/**
+ * inspect 形式 API（`createSnapshotStringifyWithInspect()` / `assertSnapshotWithInspect()`）的選項
+ *
+ * 由 `ISetGlobalSnapshotSerializersOptions` 去除僅註冊流程使用的 `snapshot`，
+ * 並要求 `inspect` 必填而得，避免重複定義同一組欄位
+ */
+export type ICreateSnapshotInspectOptions = ITSRequiredWith<Omit<ISetGlobalSnapshotSerializersOptions, "snapshot">, "inspect">;
+/**
+ * 循環引用追蹤狀態 (Seen Context)
+ *
+ * 由同一輪序列化共用，序列化結束後即丟棄、不跨快照保留
+ */
+export interface ISeenCtx {
+	/** 已走訪物件與其首次出現編號的對應，以 `WeakMap` 保存、不阻止垃圾回收 (Garbage Collection) */
+	seenCache: WeakMap<object, number>;
+	/** 編號計數器，新物件以 `++seenIndex` 取得編號，從 1 起算 */
+	seenIndex: number;
+	/** 已登記編號的物件數量 */
+	seenCount: number;
+}
+/**
+ * 循環引用標籤的產生函式
+ *
+ * @param value - 物件首次出現時登記的編號
+ * @returns 標籤字串；回傳 `undefined` 時該節點會被略過
+ */
+export type ICircularReferencesLabelFn = (value?: number) => string | undefined;
+/**
+ * `setGlobalSnapshotSerializers()` 系列的共用選項
+ *
+ * `inspect` 與 `inspectOptions` 只有 inspect 形式會用到
+ */
+export interface ISetGlobalSnapshotSerializersOptions {
+	/** `node:test` 匯出的 `snapshot` 模組，用來註冊全域預設 serializers */
+	snapshot: typeof snapshotModule;
+	/**
+	 * 快照選項：`setGlobalSnapshotSerializers()` 整份傳入 `createSnapshotStringify()`；
+	 * inspect 形式只取用其中的 `serializers` 排入 pipeline 前段
+	 */
+	snapshotOptions?: IAssertSnapshotOptions;
+	/** inspect 風格函式 (Inspect Function)，例如 `node:util` 的 `inspect`；inspect 形式為必填 */
+	inspect?: typeof import("node:util").inspect;
+	/** inspect 的覆寫選項，由 `_nodeSnapshotInspectFnWrapper()` 與預設值合併 */
+	inspectOptions?: InspectOptions;
+}
+/**
  * 將 RegExp 轉為字面表示 (Literal Notation)，例如 `/node:test/gi`
  *
  * @param value - 目標正則表達式 (Regular Expression)
@@ -215,34 +292,6 @@ export declare function _createUint8ArraySerializeHook(options?: IUint8ArrayPret
  */
 export declare const _uint8ArraySerializeHook: ISerializeHookFn;
 /**
- * `node:test` 快照選項的擴充 (Snapshot Serializer Options)
- *
- * 在 `AssertSnapshotOptions` 之上增加循環引用 (Circular Reference) 的標籤策略，
- * 與 `createSnapshotStringify()` 搭配使用
- */
-export interface IAssertSnapshotOptions extends AssertSnapshotOptions {
-	/** 以 `[Circular *n]` 形式標記重複出現的物件；未啟用時固定輸出 `[Circular]` */
-	circularReferenceWithIndex?: boolean;
-	/** 自訂循環引用標籤的產生函式，有指定時優先於 `circularReferenceWithIndex` */
-	fnLabel?: ICircularReferencesLabelFn;
-	/**
-	 * 逐節點 (Per-node) 攔截的 serialize hook，可傳入單一函式或陣列（含 readonly）；
-	 * 相較 `serializers` 只收到最外層值，hooks 可處理巢狀結構中的節點，
-	 * 陣列由 `_handleHookFn()` 依序串接執行
-	 */
-	hooks?: ITSValueOrArrayMaybeReadonly<ISerializeHookFn>;
-}
-/**
- * `createSnapshotStringify()` 的回傳值
- *
- * 可直接作為 `t.assert.snapshot(value, options)` 的第二參數；
- * `_stringify` 則保留單獨呼叫、將任意值序列化為字串的入口
- */
-export interface ICreateSnapshotResult extends AssertSnapshotOptions {
-	/** 與 `serializers` 陣列內建相同的序列化函式，供單獨呼叫、除錯輸出結果 */
-	_stringify: (obj: any) => string;
-}
-/**
  * 移除 `util.inspect` 輸出開頭的 `<ref *n>` 外部參照 (Outer Reference) 標記
  *
  * 該標記只會出現在循環結構的根物件，移除後可讓同一組結構的快照
@@ -285,28 +334,70 @@ export declare function _nodeSnapshotInspectFnWrapper(fn: (value: unknown, optio
  * @returns 合併後的選項
  */
 export declare function _nodeInspectOptions(inspectOptions?: InspectOptions): InspectOptions;
+/**
+ * 以 inspect 格式建立可直接作為 `t.assert.snapshot(value, options)` 第二參數的
+ * 快照序列化選項 (Snapshot Serializer Options)
+ *
+ * `inspect` 經 `_nodeSnapshotInspectFnWrapper()` 包裝（套用預設 `InspectOptions`、
+ * 移除 `<ref *n>` 標記）後排入 pipeline 末尾產生最終字串；
+ * `snapshotOptions.serializers` 排在前方先做前置轉換。
+ * inspect 形式原生支援 symbol 鍵 (Symbol-keyed Properties)、RegExp、
+ * 循環引用 (Circular Reference)、Map／Set／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
+ * 此路徑不經過 `_stringify`
+ *
+ * @param options - inspect 函式（必填）與可選的快照／inspect 選項
+ * @returns 含 `serializers` 與 `inspectFn` 的結果，`_stringify` 與 `inspectFn` 相同供單獨呼叫
+ *
+ * @example
+ * import { inspect } from 'node:util';
+ *
+ * t.assert.snapshot(obj, createSnapshotStringifyWithInspect({ inspect }));
+ * // inspect 格式輸出，開頭無 `<ref *n>`
+ */
+export declare function createSnapshotStringifyWithInspect(options: ICreateSnapshotInspectOptions): ICreateSnapshotResultInspect;
+/**
+ * 以 inspect 格式註冊 (Register) 全域預設快照 serializers
+ *
+ * 核心組裝委由 `createSnapshotStringifyWithInspect()`，
+ * 本函式只負責將結果的 `serializers` 註冊進 `snapshot` 模組
+ *
+ * @param options - `snapshot` 模組、inspect 函式（`inspect` 為必填）與可選的快照／inspect 選項
+ * @returns 註冊用的 `serializers` 與包裝後的 `inspectFn`，供單獨呼叫或除錯
+ *
+ * @example
+ * import { snapshot } from 'node:test';
+ * import { inspect } from 'node:util';
+ *
+ * setGlobalSnapshotSerializersWithInspect({
+ * 	snapshot,
+ * 	inspect,
+ * });
+ *
+ * t.assert.snapshot(obj); // inspect 格式輸出，開頭無 `<ref *n>`
+ */
+export declare function setGlobalSnapshotSerializersWithInspect(options: ITSRequiredWith<ISetGlobalSnapshotSerializersOptions, "inspect">): ICreateSnapshotResultInspect;
+/**
+ * 以 inspect 格式建立綁定共用選項的快照斷言函式 (Bound Snapshot Assertion)
+ *
+ * 與 `assertSnapshot()` 對應，差別在序列化改走 inspect 格式：
+ * 外層 `options` 只在建立時轉換一次、由回傳的函式共用；
+ * 單次呼叫若再傳入 `options`，則與共用選項合併後另建專屬的一份，不影響共用的預設值
+ *
+ * @param t - 測試上下文 (TestContext)
+ * @param options - inspect 函式（必填）與可選的快照／inspect 選項
+ * @returns `(value, options?)` 形式的斷言函式，呼叫時以 value 對快照
+ *
+ * @example
+ * import { inspect } from 'node:util';
+ *
+ * const snapshot = assertSnapshotWithInspect(t, { inspect });
+ *
+ * snapshot(obj); // 共用建立時的預設選項
+ * snapshot(obj, { inspectOptions: { depth: 2 } }); // 該次改用專屬選項
+ */
+export declare function assertSnapshotWithInspect(t: TestContext, options: ICreateSnapshotInspectOptions): (value: any, callOptions?: ICreateSnapshotInspectOptions) => void;
 /** 判斷是否為非 `null` 的物件型別，作為循環引用追蹤的判定門檻 */
 export declare function _isObjectNotNull(value: unknown): value is object;
-/**
- * 循環引用追蹤狀態 (Seen Context)
- *
- * 由同一輪序列化共用，序列化結束後即丟棄、不跨快照保留
- */
-export interface ISeenCtx {
-	/** 已走訪物件與其首次出現編號的對應，以 `WeakMap` 保存、不阻止垃圾回收 (Garbage Collection) */
-	seenCache: WeakMap<object, number>;
-	/** 編號計數器，新物件以 `++seenIndex` 取得編號，從 1 起算 */
-	seenIndex: number;
-	/** 已登記編號的物件數量 */
-	seenCount: number;
-}
-/**
- * 循環引用標籤的產生函式
- *
- * @param value - 物件首次出現時登記的編號
- * @returns 標籤字串；回傳 `undefined` 時該節點會被略過
- */
-export type ICircularReferencesLabelFn = (value?: number) => string | undefined;
 /**
  * 依走訪順序處理循環引用 (Circular Reference)
  *
@@ -421,24 +512,6 @@ export declare function createSnapshotStringify(options?: IAssertSnapshotOptions
  */
 export declare function assertSnapshot(t: TestContext, options?: IAssertSnapshotOptions): (value: any, options?: IAssertSnapshotOptions) => void;
 /**
- * `setGlobalSnapshotSerializers()` 系列的共用選項
- *
- * `inspect` 與 `inspectOptions` 只有 inspect 形式會用到
- */
-export interface ISetGlobalSnapshotSerializersOptions {
-	/** `node:test` 匯出的 `snapshot` 模組，用來註冊全域預設 serializers */
-	snapshot: typeof snapshotModule;
-	/**
-	 * 快照選項：`setGlobalSnapshotSerializers()` 整份傳入 `createSnapshotStringify()`；
-	 * inspect 形式只取用其中的 `serializers` 排入 pipeline 前段
-	 */
-	snapshotOptions?: IAssertSnapshotOptions;
-	/** inspect 風格函式 (Inspect Function)，例如 `node:util` 的 `inspect`；inspect 形式為必填 */
-	inspect?: typeof import("node:util").inspect;
-	/** inspect 的覆寫選項，由 `_nodeSnapshotInspectFnWrapper()` 與預設值合併 */
-	inspectOptions?: InspectOptions;
-}
-/**
  * 將本套件的 serializers 註冊 (Register) 為 `node:test` 測試執行器的全域預設快照 serializers
  *
  * 經 `snapshot.setDefaultSnapshotSerializers()` 註冊後，
@@ -459,32 +532,6 @@ export interface ISetGlobalSnapshotSerializersOptions {
  * t.assert.snapshot(obj); // 全域生效，輸出 "c": "[Circular *1]"
  */
 export declare function setGlobalSnapshotSerializers(options: ISetGlobalSnapshotSerializersOptions): ICreateSnapshotResult;
-/**
- * 以 inspect 格式註冊 (Register) 全域預設快照 serializers
- *
- * `inspect` 先經 `_nodeSnapshotInspectFnWrapper()` 包裝（套用預設 `InspectOptions`、
- * 移除 `<ref *n>` 標記）後排入 pipeline 末尾產生最終字串；
- * `snapshotOptions.serializers` 排在前方先做前置轉換。
- * inspect 格式原生支援循環引用 (Circular Reference)，此路徑不經過 `_stringify`
- *
- * @param options - `snapshot` 模組、inspect 函式（`inspect` 為必填）與可選的快照／inspect 選項
- * @returns 註冊用的 `serializers` 與包裝後的 `inspectFn`，供單獨呼叫或除錯
- *
- * @example
- * import { snapshot } from 'node:test';
- * import { inspect } from 'node:util';
- *
- * setGlobalSnapshotSerializersWithInspect({
- * 	snapshot,
- * 	inspect,
- * });
- *
- * t.assert.snapshot(obj); // inspect 格式輸出，開頭無 `<ref *n>`
- */
-export declare function setGlobalSnapshotSerializersWithInspect(options: ITSRequiredWith<ISetGlobalSnapshotSerializersOptions, "inspect">): {
-	serializers: (((value: unknown) => string) | ((value: any) => any))[];
-	inspectFn: (value: unknown) => string;
-};
 
 export {
 	createSnapshotStringify as default,

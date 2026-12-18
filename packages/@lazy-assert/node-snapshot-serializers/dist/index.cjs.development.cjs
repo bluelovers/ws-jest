@@ -310,17 +310,93 @@ function _nodeInspectOptions(inspectOptions) {
     ...inspectOptions
   };
 }
+/**
+ * 以 inspect 格式建立可直接作為 `t.assert.snapshot(value, options)` 第二參數的
+ * 快照序列化選項 (Snapshot Serializer Options)
+ *
+ * `inspect` 經 `_nodeSnapshotInspectFnWrapper()` 包裝（套用預設 `InspectOptions`、
+ * 移除 `<ref *n>` 標記）後排入 pipeline 末尾產生最終字串；
+ * `snapshotOptions.serializers` 排在前方先做前置轉換。
+ * inspect 形式原生支援 symbol 鍵 (Symbol-keyed Properties)、RegExp、
+ * 循環引用 (Circular Reference)、Map／Set／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
+ * 此路徑不經過 `_stringify`
+ *
+ * @param options - inspect 函式（必填）與可選的快照／inspect 選項
+ * @returns 含 `serializers` 與 `inspectFn` 的結果，`_stringify` 與 `inspectFn` 相同供單獨呼叫
+ *
+ * @example
+ * import { inspect } from 'node:util';
+ *
+ * t.assert.snapshot(obj, createSnapshotStringifyWithInspect({ inspect }));
+ * // inspect 格式輸出，開頭無 `<ref *n>`
+ */
+function createSnapshotStringifyWithInspect(options) {
+  var _options$snapshotOpti, _options$snapshotOpti2;
+  const inspectFn = _nodeSnapshotInspectFnWrapper(options.inspect, options === null || options === void 0 ? void 0 : options.inspectOptions);
+  const serializers = [...((_options$snapshotOpti = (_options$snapshotOpti2 = options.snapshotOptions) === null || _options$snapshotOpti2 === void 0 ? void 0 : _options$snapshotOpti2.serializers) !== null && _options$snapshotOpti !== void 0 ? _options$snapshotOpti : []), inspectFn];
+  return {
+    serializers,
+    inspectFn,
+    _stringify: inspectFn
+  };
+}
+/**
+ * 以 inspect 格式註冊 (Register) 全域預設快照 serializers
+ *
+ * 核心組裝委由 `createSnapshotStringifyWithInspect()`，
+ * 本函式只負責將結果的 `serializers` 註冊進 `snapshot` 模組
+ *
+ * @param options - `snapshot` 模組、inspect 函式（`inspect` 為必填）與可選的快照／inspect 選項
+ * @returns 註冊用的 `serializers` 與包裝後的 `inspectFn`，供單獨呼叫或除錯
+ *
+ * @example
+ * import { snapshot } from 'node:test';
+ * import { inspect } from 'node:util';
+ *
+ * setGlobalSnapshotSerializersWithInspect({
+ * 	snapshot,
+ * 	inspect,
+ * });
+ *
+ * t.assert.snapshot(obj); // inspect 格式輸出，開頭無 `<ref *n>`
+ */
+function setGlobalSnapshotSerializersWithInspect(options) {
+  const result = createSnapshotStringifyWithInspect(options);
+  options.snapshot.setDefaultSnapshotSerializers(result.serializers);
+  return result;
+}
+/**
+ * 以 inspect 格式建立綁定共用選項的快照斷言函式 (Bound Snapshot Assertion)
+ *
+ * 與 `assertSnapshot()` 對應，差別在序列化改走 inspect 格式：
+ * 外層 `options` 只在建立時轉換一次、由回傳的函式共用；
+ * 單次呼叫若再傳入 `options`，則與共用選項合併後另建專屬的一份，不影響共用的預設值
+ *
+ * @param t - 測試上下文 (TestContext)
+ * @param options - inspect 函式（必填）與可選的快照／inspect 選項
+ * @returns `(value, options?)` 形式的斷言函式，呼叫時以 value 對快照
+ *
+ * @example
+ * import { inspect } from 'node:util';
+ *
+ * const snapshot = assertSnapshotWithInspect(t, { inspect });
+ *
+ * snapshot(obj); // 共用建立時的預設選項
+ * snapshot(obj, { inspectOptions: { depth: 2 } }); // 該次改用專屬選項
+ */
+function assertSnapshotWithInspect(t, options) {
+  const snapshotOptions = createSnapshotStringifyWithInspect(options);
+  return (value, callOptions) => {
+    return t.assert.snapshot(value, callOptions ? createSnapshotStringifyWithInspect({
+      ...options,
+      ...callOptions
+    }) : snapshotOptions);
+  };
+}
+
 function _isObjectNotNull(value) {
   return typeof value === 'object' && value !== null;
 }
-
-/**
- * 循環引用標籤的產生函式
- *
- * @param value - 物件首次出現時登記的編號
- * @returns 標籤字串；回傳 `undefined` 時該節點會被略過
- */
-
 /**
  * 依走訪順序處理循環引用 (Circular Reference)
  *
@@ -518,38 +594,6 @@ function setGlobalSnapshotSerializers(options) {
   options.snapshot.setDefaultSnapshotSerializers(snapshotOptions.serializers);
   return snapshotOptions;
 }
-/**
- * 以 inspect 格式註冊 (Register) 全域預設快照 serializers
- *
- * `inspect` 先經 `_nodeSnapshotInspectFnWrapper()` 包裝（套用預設 `InspectOptions`、
- * 移除 `<ref *n>` 標記）後排入 pipeline 末尾產生最終字串；
- * `snapshotOptions.serializers` 排在前方先做前置轉換。
- * inspect 格式原生支援循環引用 (Circular Reference)，此路徑不經過 `_stringify`
- *
- * @param options - `snapshot` 模組、inspect 函式（`inspect` 為必填）與可選的快照／inspect 選項
- * @returns 註冊用的 `serializers` 與包裝後的 `inspectFn`，供單獨呼叫或除錯
- *
- * @example
- * import { snapshot } from 'node:test';
- * import { inspect } from 'node:util';
- *
- * setGlobalSnapshotSerializersWithInspect({
- * 	snapshot,
- * 	inspect,
- * });
- *
- * t.assert.snapshot(obj); // inspect 格式輸出，開頭無 `<ref *n>`
- */
-function setGlobalSnapshotSerializersWithInspect(options) {
-  var _options$snapshotOpti, _options$snapshotOpti2;
-  const inspectFn = _nodeSnapshotInspectFnWrapper(options.inspect, options === null || options === void 0 ? void 0 : options.inspectOptions);
-  const serializers = [...((_options$snapshotOpti = (_options$snapshotOpti2 = options.snapshotOptions) === null || _options$snapshotOpti2 === void 0 ? void 0 : _options$snapshotOpti2.serializers) !== null && _options$snapshotOpti !== void 0 ? _options$snapshotOpti : []), inspectFn];
-  options.snapshot.setDefaultSnapshotSerializers(serializers);
-  return {
-    serializers,
-    inspectFn
-  };
-}
 
 exports._circularLabel = _circularLabel;
 exports._circularLabelWithIndex = _circularLabelWithIndex;
@@ -571,7 +615,9 @@ exports._uint8ArraySerializeHook = _uint8ArraySerializeHook;
 exports._uint8ArraySerializer = _uint8ArraySerializer;
 exports._uint8ArrayStringify = _uint8ArrayStringify;
 exports.assertSnapshot = assertSnapshot;
+exports.assertSnapshotWithInspect = assertSnapshotWithInspect;
 exports.createSnapshotStringify = createSnapshotStringify;
+exports.createSnapshotStringifyWithInspect = createSnapshotStringifyWithInspect;
 exports.default = createSnapshotStringify;
 exports.setGlobalSnapshotSerializers = setGlobalSnapshotSerializers;
 exports.setGlobalSnapshotSerializersWithInspect = setGlobalSnapshotSerializersWithInspect;

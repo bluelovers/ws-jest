@@ -1,7 +1,8 @@
 import { test, type TestContext, before, type AssertSnapshotOptions } from 'node:test';
-import { _nodeInspectResultNoOuterRef, _nodeSnapshotInspectFnWrapper, _regexpSerializeHook, _regexpSerializer, createSnapshotStringify } from '../src';
+import { _regexpSerializeHook, _regexpSerializer, createSnapshotStringify } from '../src';
 import { inspect } from 'util';
 import { maybe } from 'node-test-maybe';
+import { _nodeInspectResultNoOuterRef, _nodeSnapshotInspectFnWrapper } from '../src/inspect';
 
 let safeAssertSnapshotOptions: AssertSnapshotOptions;
 

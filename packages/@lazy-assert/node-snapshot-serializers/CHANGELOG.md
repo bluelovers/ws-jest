@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.12](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.11...@lazy-assert/node-snapshot-serializers@1.0.12) (2026-12-18)
+
+
+### BREAKING CHANGES
+
+* **@lazy-assert/node-snapshot-serializers:** 重構檔案結構並拆分模組
+
+
+
+### ✨　Features
+
+* **@lazy-assert/node-snapshot-serializers:** 新增 inspect 形式的快照 API ([3f5db6d](https://github.com/bluelovers/ws-jest/commit/3f5db6dd11e5b0b525fc27a44a81f94a5d550434))
+
+
+### 📦　Code Refactoring
+
+* **@lazy-assert/node-snapshot-serializers:** 重構檔案結構並拆分模組 ([61ea101](https://github.com/bluelovers/ws-jest/commit/61ea101bdad10c201f8c3ef8ba5da32c402612f6))
+
+
+### 🛠　Build System
+
+* update build ([f59e39d](https://github.com/bluelovers/ws-jest/commit/f59e39d62c7684b5b1b7c692fe1160e0c14caa0c))
+
+
 ## [1.0.11](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.10...@lazy-assert/node-snapshot-serializers@1.0.11) (2026-12-15)
 
 

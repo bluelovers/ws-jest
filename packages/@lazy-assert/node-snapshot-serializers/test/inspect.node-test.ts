@@ -97,6 +97,23 @@ test('inspect natively supports map, set and bigint', (t: TestContext) => {
 });
 
 /**
+ * inspect 形式原生支援 Buffer
+ *
+ * `JSON.stringify` 會將 Buffer 輸出為 `{ "type": "Buffer", "data": [...] }`，
+ * inspect 則以 `<Buffer ...>` 十六進位表示
+ *
+ * @example
+ * // snapshot: <Buffer 6e 6f 64 65 3a 74 65 73 74>
+ */
+test('inspect natively supports buffer', (t: TestContext) => {
+	const value = Buffer.from('node:test');
+
+	t.assert.match(__inspectSnapshotOptions._stringify(value), /<Buffer 6e 6f 64 65 3a 74 65 73 74>/);
+
+	t.assert.snapshot(value, __inspectSnapshotOptions);
+});
+
+/**
  * `assertSnapshotWithInspect()` 以綁定 (Bound) 形式建立 inspect 斷言
  *
  * 共用選項在建立時轉換一次，回傳的函式直接對快照；

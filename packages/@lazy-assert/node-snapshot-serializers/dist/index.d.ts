@@ -342,7 +342,7 @@ export declare function _nodeInspectOptions(inspectOptions?: InspectOptions): In
  * 移除 `<ref *n>` 標記）後排入 pipeline 末尾產生最終字串；
  * `snapshotOptions.serializers` 排在前方先做前置轉換。
  * inspect 形式原生支援 symbol 鍵 (Symbol-keyed Properties)、RegExp、
- * 循環引用 (Circular Reference)、Map／Set／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
+ * 循環引用 (Circular Reference)、Map／Set／Buffer／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
  * 此路徑不經過 `_stringify`
  *
  * @param options - inspect 函式（必填）與可選的快照／inspect 選項

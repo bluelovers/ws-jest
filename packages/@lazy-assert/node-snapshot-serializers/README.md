@@ -208,7 +208,7 @@ snapshot(obj); // 共用建立時的選項
 snapshot(obj, { inspect, inspectOptions: { depth: 2 } }); // 該次選項與共用選項合併後另建
 ```
 
-inspect 形式原生支援 symbol 鍵 (Symbol-keyed Properties)、RegExp、循環引用 (Circular Reference)、Map／Set／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
+inspect 形式原生支援 symbol 鍵 (Symbol-keyed Properties)、RegExp、循環引用 (Circular Reference)、Map／Set／Buffer／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
 各支援項目的快照展示 → [test/inspect.node-test.ts](./test/inspect.node-test.ts)
 
 ### Bound Assertion

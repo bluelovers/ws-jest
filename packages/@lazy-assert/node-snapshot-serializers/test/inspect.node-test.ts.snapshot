@@ -6,6 +6,10 @@ exports[`assertSnapshotWithInspect bound assertion 1`] = `
 }
 `;
 
+exports[`inspect natively supports buffer 1`] = `
+<Buffer 6e 6f 64 65 3a 74 65 73 74>
+`;
+
 exports[`inspect natively supports circular references 1`] = `
 {
   a: 1,

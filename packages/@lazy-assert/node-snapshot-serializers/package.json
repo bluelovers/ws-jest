@@ -1,6 +1,6 @@
 {
   "name": "@lazy-assert/node-snapshot-serializers",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Snapshot serializers for node:test t.assert.snapshot(), serializing circular reference structures as [Circular] labels",
   "keywords": [
     "snapshot",

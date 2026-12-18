@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.13](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.12...@lazy-assert/node-snapshot-serializers@1.0.13) (2026-12-18)
+
+
+
+### 📚　Documentation
+
+* **snapshot-serializers:** 更新 inspect 模式支援範圍說明並新增 Buffer 測試 ([e8c81e5](https://github.com/bluelovers/ws-jest/commit/e8c81e58d183ae6c731d84e92c98e97540ee5d7b))
+
+
 ## [1.0.12](https://github.com/bluelovers/ws-jest/compare/@lazy-assert/node-snapshot-serializers@1.0.11...@lazy-assert/node-snapshot-serializers@1.0.12) (2026-12-18)
 
 

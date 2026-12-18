@@ -1,0 +1,40 @@
+exports[`assertSnapshotWithInspect bound assertion 1`] = `
+{
+  Symbol(tag): 'symbol value',
+  pattern: /node:test/gi,
+  self: [Circular *1]
+}
+`;
+
+exports[`inspect natively supports circular references 1`] = `
+{
+  a: 1,
+  self: [Circular *1]
+}
+`;
+
+exports[`inspect natively supports map, set and bigint 1`] = `
+{
+  big: 10n,
+  map: Map(1) {
+    'key' => 'value'
+  },
+  set: Set(2) {
+    1,
+    2
+  }
+}
+`;
+
+exports[`inspect natively supports regexp 1`] = `
+{
+  pattern: /node:test/gi
+}
+`;
+
+exports[`inspect natively supports symbol keys 1`] = `
+{
+  Symbol(tag): 'symbol value',
+  a: 1
+}
+`;

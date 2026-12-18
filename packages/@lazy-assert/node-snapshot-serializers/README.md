@@ -161,7 +161,8 @@ const toPlainHook: ISerializeHookFn = (value) =>
 ### Custom inspect Serializer
 
 以 `_nodeSnapshotInspectFnWrapper()` 包裝 `util.inspect`，
-輸出 inspect 格式並移除開頭的 `<ref *n>` 標記（inspect 原生支援循環引用）：
+輸出 inspect 格式並移除開頭的 `<ref *n>` 標記
+（inspect 原生支援 symbol 鍵、RegExp、循環引用等 `JSON.stringify` 無法直接輸出的結構）：
 
 ```ts
 import { inspect } from 'util';
@@ -183,7 +184,32 @@ t.assert.snapshot(obj, {
 // }
 ```
 
+更高層的 inspect 形式 API 見下一節 [Inspect Form](#inspect-form)；
 若要全域註冊 inspect 形式，見下方 [Global Serializers](#global-serializers)。
+
+### Inspect Form
+
+`createSnapshotStringifyWithInspect()` 與 `assertSnapshotWithInspect()` 是 `createSnapshotStringify()` / `assertSnapshot()` 的 inspect 對應形式，`inspect` 為必填：
+
+```ts
+import { inspect } from 'util';
+import {
+	assertSnapshotWithInspect,
+	createSnapshotStringifyWithInspect,
+} from '@lazy-assert/node-snapshot-serializers';
+
+// 選項形式：結果含 serializers 與 inspectFn，`_stringify` 與 inspectFn 相同
+const options = createSnapshotStringifyWithInspect({ inspect });
+t.assert.snapshot(obj, options);
+
+// 綁定形式：共用選項在建立時轉換一次，回傳的函式直接對快照
+const snapshot = assertSnapshotWithInspect(t, { inspect });
+snapshot(obj); // 共用建立時的選項
+snapshot(obj, { inspect, inspectOptions: { depth: 2 } }); // 該次選項與共用選項合併後另建
+```
+
+inspect 形式原生支援 symbol 鍵 (Symbol-keyed Properties)、RegExp、循環引用 (Circular Reference)、Map／Set／BigInt 等 `JSON.stringify` 無法直接輸出的結構，
+各支援項目的快照展示 → [test/inspect.node-test.ts](./test/inspect.node-test.ts)
 
 ### Bound Assertion
 
@@ -230,6 +256,8 @@ t.assert.snapshot(obj);
 | :--- | :--- |
 | `createSnapshotStringify(options?)` | 建立可直接傳給 `t.assert.snapshot(value, options)` 的快照選項，預設以 `[Circular]` 標記循環引用 |
 | `assertSnapshot(t, options?)` | 以 `TestContext` 建立綁定共用選項的斷言函式，單次呼叫可覆寫選項 |
+| `createSnapshotStringifyWithInspect(options)` | inspect 形式的 `createSnapshotStringify`：建立 inspect 快照選項，`inspect` 為必填 |
+| `assertSnapshotWithInspect(t, options)` | inspect 形式的 `assertSnapshot`：以 `TestContext` 建立綁定 inspect 選項的斷言函式 |
 | `setGlobalSnapshotSerializers(options)` | 以 JSON 形式註冊 `node:test` 全域預設快照 serializers |
 | `setGlobalSnapshotSerializersWithInspect(options)` | 以 inspect 形式註冊全域預設快照 serializers，`inspect` 為必填 |
 | `_nodeSnapshotInspectFnWrapper(fn, inspectOptions?)` | 將 inspect 風格函式包裝成快照 serializer，套用預設 `InspectOptions` 並移除 `<ref *n>` |
@@ -241,3 +269,4 @@ t.assert.snapshot(obj);
 | `ISerializeHookFn` / `ISerializeHookResult` | hook 型別：回傳 `{ newValue, stop?, skip? }` 或 `undefined` 表示不介入 |
 | `IAssertSnapshotOptions` | 快照選項擴充：`circularReferenceWithIndex`、自訂 `fnLabel` 與逐節點 `hooks` |
 | `ISetGlobalSnapshotSerializersOptions` | 全域註冊選項：`snapshot` 模組、`snapshotOptions` 與 inspect 相關欄位 |
+| `ICreateSnapshotInspectOptions` | inspect 形式 API 的選項型別：`inspect` 必填，另可指定 `snapshotOptions` 與 `inspectOptions` |

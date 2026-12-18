@@ -1,5 +1,5 @@
 import type { AssertSnapshotOptions, snapshot as snapshotModule } from 'node:test';
-import type { ITSValueOrArrayMaybeReadonly } from 'ts-type';
+import type { ITSRequiredWith, ITSValueOrArrayMaybeReadonly } from 'ts-type';
 import { ISerializeHookFn } from './hook';
 import { InspectOptions } from 'util';
 
@@ -34,6 +34,20 @@ export interface ICreateSnapshotResult extends AssertSnapshotOptions
 	/** 與 `serializers` 陣列內建相同的序列化函式，供單獨呼叫、除錯輸出結果 */
 	_stringify: (obj: any) => string;
 }
+
+export interface ICreateSnapshotResultInspect extends ICreateSnapshotResult
+{
+	/** 包裝後的 inspect 函式，可直接作為 serializer 使用 */
+	inspectFn: (obj: any) => string;
+}
+
+/**
+ * inspect 形式 API（`createSnapshotStringifyWithInspect()` / `assertSnapshotWithInspect()`）的選項
+ *
+ * 由 `ISetGlobalSnapshotSerializersOptions` 去除僅註冊流程使用的 `snapshot`，
+ * 並要求 `inspect` 必填而得，避免重複定義同一組欄位
+ */
+export type ICreateSnapshotInspectOptions = ITSRequiredWith<Omit<ISetGlobalSnapshotSerializersOptions, 'snapshot'>, 'inspect'>;
 
 /**
  * 循環引用追蹤狀態 (Seen Context)
